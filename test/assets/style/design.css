@@ -1,0 +1,316 @@
+/* Website Made by Bence (All rights reserved © 2018 Bence Barens) */
+
+:root {
+    --items: 4;
+    --tab-h: 3rem;
+    --folder-h: clamp(25rem, 60svh, 40rem);
+    --top-stick: max(1rem, calc((100svh - var(--folder-h)) / 3));
+    --scroll-step: calc(var(--folder-h) - var(--tab-h) - 2rem);
+    --total-scroll: calc((var(--items) - 1) * var(--scroll-step));
+}
+
+html {
+    scroll-behavior: smooth;
+    timeline-scope: --stage;
+    scroll-snap-type: y proximity;
+}
+
+main {
+    max-width: 65rem;
+    margin: 0 auto;
+    padding: 0 1rem 4rem;
+}
+
+main > div {
+    position: relative;
+    height: calc(var(--folder-h) + var(--total-scroll));
+    view-timeline-name: --stage;
+    view-timeline-axis: block;
+}
+
+main > div > div {
+    position: absolute;
+    left: 0;
+    top: calc(var(--i) * var(--scroll-step));
+    width: 1px;
+    height: 1px;
+    scroll-snap-align: start;
+    scroll-margin-top: var(--top-stick);
+    pointer-events: none;
+}
+
+main > div > ol {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    height: 100%;
+    counter-reset: folder;
+}
+
+main > div > ol::after,
+main > div > ol::before {
+    content: "";
+    grid-area: 1 / 1;
+    position: sticky;
+    top: calc(var(--top-stick) + var(--folder-h) - 3rem);
+    margin-top: calc(var(--folder-h) - 3rem);
+    align-self: start;
+    z-index: 20;
+    height: 3rem;
+    border-radius: 0.5rem 0.5rem 0.2rem 0.2rem;
+    transform-origin: bottom center;
+    pointer-events: none;
+}
+
+main > div > ol::after {
+    background-color: color-mix(in srgb, var(--color-primary) 90%, var(--color-secondary));
+    border: 0.1rem solid var(--color-secondary);
+    transform: translateY(1.5rem) perspective(40rem) rotateX(-15deg);
+}
+
+main > div > ol::before {
+    margin-right: -0.25rem;
+    margin-left: 0.25rem;
+    background-color: var(--color-secondary);
+    transform: translateY(1.75rem) perspective(40rem) rotateX(-15deg);
+}
+
+main > div li {
+    grid-area: 1 / 1;
+    position: sticky;
+    top: var(--top-stick);
+    align-self: start;
+    z-index: calc(var(--i) + 1);
+    counter-increment: folder;
+    transform: rotate(var(--rot, 0deg));
+    transition: translate 0.2s ease;
+    pointer-events: none;
+}
+
+/* Om en om lichter en donkerder */
+main > div li:nth-child(odd) {
+    --card-bg: var(--color-primary);
+}
+
+main > div li:nth-child(even) {
+    --card-bg: color-mix(in srgb, var(--color-primary) 93%, var(--color-secondary));
+}
+
+/* Hele folder (tab + kaart) beweegt samen omhoog bij hover */
+main > div li:has(h2 a:hover) {
+    translate: 0 -0.25rem;
+}
+
+main > div li:nth-child(4n + 2) { --rot: 0.45deg;  transform-origin: 75% 30%; }
+main > div li:nth-child(4n + 3) { --rot: -0.35deg; transform-origin: 60% 70%; }
+main > div li:nth-child(4n + 4) { --rot: 0.5deg;   transform-origin: 35% 60%; }
+main > div li:nth-child(4n + 5) { --rot: -0.4deg;  transform-origin: 25% 40%; }
+
+main > div article {
+    display: flex;
+    flex-direction: column;
+    height: var(--folder-h);
+}
+
+main > div li + li article {
+    will-change: transform, clip-path;
+    transform: translateY(var(--scroll-step));
+    clip-path: inset(-0.4rem -0.4rem var(--scroll-step) -0.4rem);
+    animation: folderSlide linear both;
+    animation-timeline: --stage;
+    animation-range:
+        contain calc(-1 * var(--top-stick) + ((var(--i) - 1) * var(--scroll-step)))
+        contain calc(-1 * var(--top-stick) + (var(--i) * var(--scroll-step)));
+}
+
+@keyframes folderSlide {
+    to {
+        transform: translateY(0);
+        clip-path: inset(-0.4rem -0.4rem -0.4rem -0.4rem);
+    }
+}
+
+/* --- TAB --- */
+main > div h2 {
+    order: 1;
+    align-self: flex-start;
+    position: relative;
+    z-index: 2;
+    margin: 0 0 -0.11rem var(--tab-x, 0px);
+    height: var(--tab-h);
+    line-height: var(--tab-h);
+    white-space: nowrap;
+    background-color: var(--card-bg);
+    color: var(--color-on-primary);
+    border: 0.1rem solid var(--color-secondary);
+    border-bottom: none;
+    border-radius: 0.5rem 0.5rem 0 0;
+    pointer-events: auto;
+}
+
+main > div h2 a {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    height: 100%;
+    padding: 0 1rem;
+    color: inherit;
+    text-decoration: none;
+}
+
+main > div h2 a::before {
+    content: "0" counter(folder);
+    font-size: 0.72em;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.04em;
+    opacity: 0.6;
+}
+
+main > div h2::before {
+    content: "";
+    position: absolute;
+    top: -0.1rem;
+    right: -2.5rem;
+    z-index: -1;
+    width: 6rem;
+    height: calc(100% + 0.1rem);
+    background-color: var(--card-bg);
+    border-top: 0.1rem solid var(--color-secondary);
+    border-right: 0.15rem solid var(--color-secondary);
+    border-top-right-radius: 0.5rem;
+    transform: skewX(40deg);
+    transform-origin: bottom left;
+}
+
+/* --- FILE--- */
+main article div {
+    order: 2;
+    height: 100%;
+    padding: 1em;
+    background-color: var(--card-bg);
+    background-image: repeating-linear-gradient(
+        to bottom,
+        transparent 0,
+        transparent 1.75rem,
+        color-mix(in srgb, var(--color-secondary) 8%, transparent) 1.75rem,
+        color-mix(in srgb, var(--color-secondary) 8%, transparent) calc(1.75rem + 1px)
+    );
+    color: var(--color-on-primary);
+    border: 0.1rem solid var(--color-secondary);
+    border-radius: 0.5rem;
+    box-shadow: 0.25em 0.25em 0 var(--color-secondary);
+    pointer-events: auto;
+}
+
+main > div li:first-child article div {
+    border-top-left-radius: 0;
+}
+
+nav {
+    z-index: 50;
+}
+
+main > div h2 a:focus-visible,
+main article div a:focus-visible {
+    outline: 0.15rem solid var(--color-secondary);
+    outline-offset: -0.25rem;
+    border-radius: 0.35rem;
+}
+
+main > div li:has(:focus-visible) article {
+    transform: translateY(0);
+    clip-path: inset(-0.4rem -0.4rem -0.4rem -0.4rem);
+    animation: none;
+}
+
+@media (max-width: 850px) {
+    :root {
+        --scroll-step: calc(var(--folder-h) - 1.5rem);
+        --total-scroll: calc((var(--items) - 1) * var(--scroll-step));
+    }
+
+    main > div li {
+        transform: none;
+    }
+
+    main > div li:has(h2 a:hover) {
+        translate: none;
+    }
+
+    main > div li + li article {
+        clip-path: inset(0 -0.4rem var(--scroll-step) -0.4rem);
+    }
+
+    main > div h2 {
+        margin-left: calc(0.5rem * var(--i));
+    }
+}
+
+@supports not (animation-timeline: view()) {
+    html {
+        scroll-behavior: auto;
+        scroll-snap-type: none;
+    }
+
+    main > div {
+        height: auto;
+    }
+
+    main > div > ol {
+        display: flex;
+        flex-direction: column;
+        gap: 2rem;
+        height: auto;
+    }
+
+    main > div > ol::before,
+    main > div > ol::after {
+        display: none;
+    }
+
+    main > div li,
+    main > div li + li article {
+        width: 100%;
+        height: auto;
+        position: static;
+        will-change: auto;
+        transform: none;
+        clip-path: none;
+        animation: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+        scroll-snap-type: none;
+    }
+
+    main > div {
+        height: auto;
+    }
+
+    main > div > ol {
+        display: flex;
+        flex-direction: column;
+        gap: 2rem;
+        height: auto;
+    }
+
+    main > div > ol::before,
+    main > div > ol::after {
+        display: none;
+    }
+
+    main > div li,
+    main > div li + li article {
+        width: 100%;
+        position: static;
+        will-change: auto;
+        transform: none;
+        clip-path: none;
+        animation: none;
+        height: auto;
+    }
+}

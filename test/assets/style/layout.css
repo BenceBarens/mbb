@@ -1,0 +1,112 @@
+/* Website Made by Bence (All rights reserved © 2018 Bence Barens) */
+
+header{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+header > a{
+    padding: 0.5em;
+    display: inline-block;
+}
+
+header a img{
+    width: 3em;
+}
+
+header div{
+    padding: 0 0.5em;
+    display: flex;
+}
+
+header div a{
+    text-decoration: none;
+    padding: 0.5em;
+}
+
+header div a[aria-current="page"]{
+    text-decoration: underline var(--color-tertiary) 0.2em solid;
+}
+
+nav{
+    position: sticky;
+    bottom: 1em;
+    margin: 1em;
+    width: fit-content;
+    z-index: 10;
+}
+
+nav ul{
+    list-style-type: none;
+    padding: 1em 1.5em;
+    margin: 0;
+    display: flex;
+    gap: 1em;
+    background-color: var(--color-primary);
+    color: var(--color-on-primary);
+    border: var(--color-secondary) 0.1em solid;
+    border-radius: 0.25em;
+    box-shadow: 0.25em 0.25em 0 var(--color-secondary);
+}
+
+@media (max-width: 500px) {
+    nav{
+        width: calc(100% - 2em);
+    }
+
+    nav ul{
+        padding: 1em 1em;
+        justify-content: space-around;
+        flex-wrap: wrap;
+    }
+}
+
+nav a{
+    text-decoration: none;
+    font-family: moret, serif;
+    font-weight: bold;
+    font-size: clamp(1.2em, 6vw, 1.5em);
+}
+
+footer{
+    background-color: var(--color-tertiary);
+    color: var(--color-on-tertiary);
+    padding: 2em 2em;
+    border-top-right-radius: 1em;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4em;
+    row-gap: 2em;
+    align-items: center;
+}
+
+footer p{
+    margin: 0;
+}
+
+footer > p{
+    font-family: moret, serif;
+    font-weight: bold;
+    font-size: clamp(1.2em, 8vw, 2.5em);
+    color: var(--color-black);
+}
+
+footer > p a{
+    color: var(--color-white);
+}
+
+footer > p a:hover{
+    color: var(--color-white);
+}
+
+@media (max-width: 600px) {
+    footer{
+        border-top-left-radius: 1em;
+    }
+
+    footer > p{
+        text-align: center;
+        margin: auto;
+    }
+}
