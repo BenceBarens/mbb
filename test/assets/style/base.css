@@ -196,7 +196,7 @@ input, textarea{
 
 @media(prefers-reduced-motion: no-preference){
     *{
-        transition: color 200ms, background-color 200ms, border-color 200ms, text-decoration 200ms, opacity 200ms, position 200ms;
+        transition: color 200ms, background-color 200ms, border-color 200ms, text-decoration 200ms, opacity 200ms, position 200ms, transform 200ms;
     }
 
     /* !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! VIEW TRANSITION !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! */
