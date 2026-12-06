@@ -39,7 +39,7 @@ main > div > div {
     pointer-events: none;
 }
 
-main > div > ol {
+main > div > ul {
     list-style: none;
     padding: 0;
     margin: 0;
@@ -48,8 +48,8 @@ main > div > ol {
     counter-reset: folder;
 }
 
-main > div > ol::after,
-main > div > ol::before {
+main > div > ul::after,
+main > div > ul::before {
     content: "";
     grid-area: 1 / 1;
     position: sticky;
@@ -63,13 +63,13 @@ main > div > ol::before {
     pointer-events: none;
 }
 
-main > div > ol::after {
+main > div > ul::after {
     background-color: color-mix(in srgb, var(--color-primary) 90%, var(--color-secondary));
     border: 0.1rem solid var(--color-secondary);
     transform: translateY(1.5rem) perspective(40rem) rotateX(-15deg);
 }
 
-main > div > ol::before {
+main > div > ul::before {
     margin-right: -0.25rem;
     margin-left: 0.25rem;
     background-color: var(--color-secondary);
@@ -257,15 +257,15 @@ main > div li:has(:focus-visible) article {
         height: auto;
     }
 
-    main > div > ol {
+    main > div > ul {
         display: flex;
         flex-direction: column;
         gap: 2rem;
         height: auto;
     }
 
-    main > div > ol::before,
-    main > div > ol::after {
+    main > div > ul::before,
+    main > div > ul::after {
         display: none;
     }
 
@@ -291,15 +291,15 @@ main > div li:has(:focus-visible) article {
         height: auto;
     }
 
-    main > div > ol {
+    main > div > ul {
         display: flex;
         flex-direction: column;
         gap: 2rem;
         height: auto;
     }
 
-    main > div > ol::before,
-    main > div > ol::after {
+    main > div > ul::before,
+    main > div > ul::after {
         display: none;
     }
 
