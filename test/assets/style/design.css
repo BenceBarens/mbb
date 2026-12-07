@@ -328,3 +328,10 @@ main > div li:has(:focus-visible) article {
         height: auto;
     }
 }
+
+/* --- FILE CONTENTS------------------------------------------------------------------------ */
+
+main article div img{
+    width: 8em;
+    box-shadow: 0.25em 0.25em 0 var(--color-secondary);
+}
