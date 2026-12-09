@@ -67,6 +67,11 @@ nav ul:hover{
     box-shadow: 0.5em 0.5em 0 var(--color-secondary);
 }
 
+nav ul:active{
+    transform: none;
+    box-shadow: 0.25em 0.25em 0 var(--color-secondary);
+}
+
 nav ul a{
     display: inline-block;
     position: relative;
