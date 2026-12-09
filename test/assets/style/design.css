@@ -3,10 +3,13 @@
 :root {
     --items: 4;
     --tab-h: 3rem;
-    --folder-h: clamp(25rem, 60svh, 40rem);
+    --folder-h: clamp(29rem, 64svh, 40rem);
     --top-stick: max(1rem, calc((100svh - var(--folder-h)) / 3));
     --scroll-step: calc(var(--folder-h) - var(--tab-h) - 2rem);
     --total-scroll: calc((var(--items) - 1) * var(--scroll-step));
+
+    /* 0 onder 52rem (verticaal), 1 boven 58rem (horizontaal) */
+    --desktop: clamp(0, (100vw - 52rem) / 6rem, 1);
 }
 
 html {
@@ -26,12 +29,11 @@ html {
     }
 }
 
-main {
-    max-width: 65rem;
-    margin: 0 auto;
-    padding: 0 1rem 4rem;
+nav {
+    z-index: 50;
 }
 
+/* --- STAGE & SCROLL ANCHORS --- */
 main > div {
     position: relative;
     height: calc(var(--folder-h) + var(--total-scroll));
@@ -59,6 +61,7 @@ main > div > ul {
     counter-reset: folder;
 }
 
+/* --- FRONT FLAP --- */
 main > div > ul::after,
 main > div > ul::before {
     content: "";
@@ -87,6 +90,7 @@ main > div > ul::before {
     transform: translateY(1.75rem) perspective(40rem) rotateX(-15deg);
 }
 
+/* --- FOLDER STACK & ANIMATION --- */
 main > div li {
     grid-area: 1 / 1;
     position: sticky;
@@ -94,7 +98,9 @@ main > div li {
     align-self: start;
     z-index: calc(var(--i) + 1);
     counter-increment: folder;
-    transform: rotate(var(--rot, 0deg));
+    transform: rotate(calc(var(--rot, 0deg) * var(--desktop)));
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
     transition: translate 0.2s ease;
     pointer-events: none;
 }
@@ -108,7 +114,7 @@ main > div li:nth-child(even) {
 }
 
 main > div li:has(h2 a:hover) {
-    translate: 0 -0.25rem;
+    translate: 0 calc(-0.25rem * var(--desktop));
 }
 
 main > div li:nth-child(4n + 2) { --rot: 0.45deg;  transform-origin: 75% 30%; }
@@ -125,7 +131,7 @@ main > div article {
 main > div li + li article {
     will-change: transform, clip-path;
     transform: translateY(var(--scroll-step));
-    clip-path: inset(-0.4rem -0.4rem var(--scroll-step) -0.4rem);
+    clip-path: inset(calc(-0.4rem * var(--desktop)) -0.4rem var(--scroll-step) -0.4rem);
     animation: folderSlide linear both;
     animation-timeline: --stage;
     animation-range:
@@ -146,7 +152,7 @@ main > div h2 {
     align-self: flex-start;
     position: relative;
     z-index: 2;
-    margin: 0 0 -0.11rem var(--tab-x, 0px);
+    margin: 0 0 -0.11rem clamp(calc(2rem * var(--i)), calc((100vw - 32rem) * var(--i) * 0.35), var(--tab-x, 0px));
     height: var(--tab-h);
     line-height: var(--tab-h);
     white-space: nowrap;
@@ -161,9 +167,8 @@ main > div h2 {
 main > div h2 a {
     display: flex;
     align-items: center;
-    gap: 0.45rem;
     height: 100%;
-    padding: 0 1rem;
+    padding: 0 clamp(0.75rem, 2vw, 1rem);
     color: inherit;
     text-decoration: none;
 }
@@ -172,6 +177,9 @@ main > div h2 a::before {
     content: "0" counter(folder);
     font-variant-numeric: tabular-nums;
     color: var(--color-tertiary);
+    font-size: calc(1em * var(--desktop));
+    margin-right: calc(0.45rem * var(--desktop));
+    opacity: var(--desktop);
 }
 
 main > div h2::before {
@@ -190,11 +198,19 @@ main > div h2::before {
     transform-origin: bottom left;
 }
 
-/* --- FILE--- */
-main article div {
+/* --- FILE & CONTENTS --- */
+.foldercontainer {
     order: 2;
-    height: 100%;
-    padding: 1em;
+    flex: 1 1 auto;
+    min-height: 0;
+    container-type: inline-size;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    align-content: center;
+    justify-content: flex-start;
+    gap: 1.35rem clamp(1.5rem, 5cqi, 3.5rem);
+    padding: clamp(1.25rem, 3svh, 2rem) clamp(1.25rem, 6cqi, 4rem) 4.75rem;
     background-color: var(--card-bg);
     background-image: repeating-linear-gradient(
         to bottom,
@@ -207,19 +223,70 @@ main article div {
     border: 0.1rem solid var(--color-secondary);
     border-radius: 0.5rem;
     box-shadow: 0.25em 0.25em 0 var(--color-secondary);
+    overflow: hidden;
     pointer-events: auto;
 }
 
-main > div li:first-child article div {
+main > div li:first-child .foldercontainer {
     border-top-left-radius: 0;
 }
 
-nav {
-    z-index: 50;
+.paperclipimg {
+    --polaroid-w: clamp(8.5rem, 28cqi, 14rem);
+    flex: 0 0 var(--polaroid-w);
+    transform: rotate(-2deg);
+    padding:
+        calc(var(--polaroid-w) * 0.065)
+        calc(var(--polaroid-w) * 0.065)
+        calc(var(--polaroid-w) * 0.21);
+    background-color: var(--color-white);
+    border: 0.1em solid var(--color-black);
+    box-shadow:
+        calc(var(--polaroid-w) * 0.04)
+        calc(var(--polaroid-w) * 0.04)
+        0 var(--color-secondary);
 }
 
+.paperclipimg img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border: 0.1em solid var(--color-black);
+}
+
+.foldercontent {
+    flex: 1 1 24rem;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 0.55rem;
+}
+
+.foldercontent .label {
+    margin: 0;
+}
+
+.foldercontent p:not(.label) {
+    --lines: round(nearest, 4 + 5 * var(--desktop), 1);
+    margin: 0;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: var(--lines);
+    line-clamp: var(--lines);
+    overflow: hidden;
+}
+
+.foldercontent a {
+    align-self: flex-start;
+    margin-top: 0.25rem;
+}
+
+/* --- ACCESSIBILITY --- */
 main > div h2 a:focus-visible,
-main article div a:focus-visible {
+.foldercontainer a:focus-visible {
     outline: 0.15rem solid var(--color-secondary);
     outline-offset: -0.25rem;
     border-radius: 0.35rem;
@@ -231,34 +298,7 @@ main > div li:has(:focus-visible) article {
     animation: none;
 }
 
-@media (max-width: 850px) {
-    :root {
-        --scroll-step: calc(var(--folder-h) - 5rem);
-        --total-scroll: calc((var(--items) - 1) * var(--scroll-step));
-    }
-
-    main > div li {
-        transform: none;
-    }
-
-    main > div li:has(h2 a:hover) {
-        translate: none;
-    }
-
-    main > div li + li article {
-        clip-path: inset(0 -0.4rem var(--scroll-step) -0.4rem);
-    }
-
-    main > div h2 {
-        white-space: nowrap;
-        margin-left: calc(2rem * var(--i));
-    }
-
-    main > div h2 a::before {
-        display: none;
-    }
-}
-
+/* --- FALLBACKS & REDUCED MOTION --- */
 @supports not (animation-timeline: view()) {
     html {
         scroll-behavior: auto;
@@ -283,7 +323,7 @@ main > div li:has(:focus-visible) article {
     }
 
     main > div li,
-    main > div li + li article {
+    main > div article {
         width: 100%;
         height: auto;
         position: static;
@@ -291,6 +331,15 @@ main > div li:has(:focus-visible) article {
         transform: none;
         clip-path: none;
         animation: none;
+    }
+
+    .foldercontainer {
+        padding-bottom: 1.5rem;
+    }
+
+    .foldercontent p:not(.label) {
+        -webkit-line-clamp: unset;
+        line-clamp: unset;
     }
 }
 
@@ -318,20 +367,22 @@ main > div li:has(:focus-visible) article {
     }
 
     main > div li,
-    main > div li + li article {
+    main > div article {
         width: 100%;
+        height: auto;
         position: static;
         will-change: auto;
         transform: none;
         clip-path: none;
         animation: none;
-        height: auto;
     }
-}
 
-/* --- FILE CONTENTS------------------------------------------------------------------------ */
+    .foldercontainer {
+        padding-bottom: 1.5rem;
+    }
 
-main article div img{
-    width: 8em;
-    box-shadow: 0.25em 0.25em 0 var(--color-secondary);
+    .foldercontent p:not(.label) {
+        -webkit-line-clamp: unset;
+        line-clamp: unset;
+    }
 }
