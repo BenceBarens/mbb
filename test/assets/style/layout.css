@@ -157,3 +157,9 @@ footer > p a:hover{
         margin: auto;
     }
 }
+
+main{
+    padding: clamp(1em, 5%, 2em);
+    margin: 0 auto;
+    max-width: 65em;
+}
