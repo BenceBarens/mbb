@@ -1,87 +1,108 @@
 /* Website Made by Bence (All rights reserved © 2018 Bence Barens) */
 
-:root {
-    --items: 4;
-    --tab-h: 2.75rem;
-    --folder-h: clamp(29rem, 64svh, 40rem);
-    --top-stick: max(1rem, calc((100svh - var(--folder-h)) / 3));
-    --scroll-step: calc(var(--folder-h) - var(--tab-h) - 2rem);
-    --total-scroll: calc((var(--items) - 1) * var(--scroll-step));
-
-    /* 0 onder 52rem (mobiel), 1 boven 58rem (desktop) */
-    --desktop: clamp(0, (100vw - 52rem) / 6rem, 1);
-}
-
-/* --- Basis / fallback --- */
-.folder-stage {
-    position: relative;
-}
-
-.scroll-anchors > span {
-    position: absolute;
-    left: 0;
-    width: 1px;
-    height: 1px;
+main > h1 {
+    position: sticky;
+    top: 50%;
+    translate: 0 -50%;
+    margin: 45svh auto;
+    text-align: center;
+    z-index: 1;
     pointer-events: none;
 }
 
-.folder-stack {
+.stack-track {
+    --items: 4; /* Tot ca. 8 items */
+    --tab-h: 2.75rem;
+    --folder-h: clamp(22rem, 48svh, 30rem);
+    --step-scroll: 54rem;
+
+    position: relative;
+    z-index: 2;
+    height: calc(var(--folder-h) + (var(--items) + 1) * var(--step-scroll));
+    view-timeline-name: --stack-track;
+    view-timeline-axis: block;
+}
+
+.stack-sticky {
+    position: sticky;
+    top: calc((100svh - var(--folder-h)) / 2);
+    height: var(--folder-h);
+}
+
+.card-stack {
     list-style: none;
-    padding: 0;
     margin: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 2.25rem;
+    padding: 0;
+    display: grid;
+    height: 100%;
     counter-reset: folder;
+    isolation: isolate;
 }
 
-.folder-stack > li {
+.card-stack > li {
+    grid-area: 1 / 1;
     counter-increment: folder;
+    width: min(46rem, 100%);
+    margin-inline: auto;
+    z-index: calc(var(--items) - var(--i));
+    transform-origin: 50% 60%;
+    transform:
+        translateX(calc((var(--i) - (var(--items) - 1) / 2) * -1.4rem))
+        translateY(calc(var(--i) * 0.45rem))
+        rotate(calc((var(--i) - (var(--items) - 1) / 2) * -2.2deg))
+        scale(1);
 }
 
-.folder-stack > li:nth-child(odd)  { --card-bg: var(--color-primary); }
-.folder-stack > li:nth-child(even) { --card-bg: color-mix(in srgb, var(--color-primary) 93%, var(--color-secondary)); }
+.card-stack > li:nth-child(odd) {
+    --card-bg: var(--color-primary);
+}
 
-.folder-stack article {
+.card-stack > li:nth-child(even) {
+    --card-bg: color-mix(in srgb, var(--color-primary) 92%, var(--color-secondary));
+}
+
+.card-stack article {
     display: flex;
     flex-direction: column;
+    height: var(--folder-h);
 }
 
-.folder-stack h2 {
+.card-stack h2 {
     order: 1;
     align-self: flex-start;
     position: relative;
     z-index: 2;
-    margin: 0 0 -0.1rem;
+    width: fit-content;
+    margin: 0 0 -0.1rem 0;
     height: var(--tab-h);
     line-height: var(--tab-h);
     white-space: nowrap;
-    background-color: var(--card-bg);
+    background: var(--card-bg);
     color: var(--color-on-primary);
     border: 0.1rem solid var(--color-secondary);
     border-bottom: none;
     border-radius: 0.5rem 0.5rem 0 0;
 }
 
-.folder-stack h2 a {
-    display: flex;
+.card-stack h2 a {
+    display: inline-flex;
     align-items: center;
-    gap: 0.45rem;
+    width: auto;
     height: 100%;
     padding: 0 0.9rem;
-    color: inherit;
     text-decoration: none;
+    font-size: clamp(1rem, 2vw, 1.25rem);
 }
 
-.folder-stack h2 a::before {
-    content: "0" counter(folder);
+.card-stack h2 a::before {
+    content: counter(folder, decimal-leading-zero);
     font-variant-numeric: tabular-nums;
     color: var(--color-tertiary);
+    margin-right: 0.45rem;
     font-size: 0.85em;
 }
 
-/* Schuine tab-staart ook in fallback & mobiel */
-.folder-stack h2::before {
+.card-stack h2::before {
     content: "";
     position: absolute;
     top: -0.1rem;
@@ -89,7 +110,7 @@
     z-index: -1;
     width: 4.5rem;
     height: calc(100% + 0.1rem);
-    background-color: var(--card-bg);
+    background: var(--card-bg);
     border-top: 0.1rem solid var(--color-secondary);
     border-right: 0.15rem solid var(--color-secondary);
     border-top-right-radius: 0.5rem;
@@ -97,7 +118,7 @@
     transform-origin: bottom left;
 }
 
-.foldercontainer {
+.card-stack .foldercontainer {
     order: 2;
     flex: 1 1 auto;
     min-height: 0;
@@ -105,10 +126,8 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    align-content: center;
-    justify-content: flex-start;
-    gap: 1.35rem clamp(1.5rem, 5cqi, 3.5rem);
-    padding: clamp(1.25rem, 3svh, 2rem) clamp(1.25rem, 6cqi, 4rem) 2.5rem;
+    gap: 1.25rem clamp(1.5rem, 4cqi, 3rem);
+    padding: clamp(1.25rem, 3svh, 2rem) clamp(1.25rem, 5cqi, 3.25rem) 2.25rem;
     background-color: var(--card-bg);
     background-image: repeating-linear-gradient(
         to bottom,
@@ -117,273 +136,146 @@
         color-mix(in srgb, var(--color-secondary) 8%, transparent) 1.75rem,
         color-mix(in srgb, var(--color-secondary) 8%, transparent) calc(1.75rem + 1px)
     );
-    color: var(--color-on-primary);
     border: 0.1rem solid var(--color-secondary);
     border-radius: 0 0.5rem 0.5rem 0.5rem;
+    box-shadow: 0.35rem 0.45rem 0 var(--color-secondary);
     overflow: hidden;
 }
 
-.paperclipimg {
-    --polaroid-w: clamp(8.5rem, 28cqi, 14rem);
+.card-stack .paperclipimg {
+    --polaroid-w: clamp(8rem, 25cqi, 12.5rem);
     flex: 0 0 var(--polaroid-w);
-    transform: rotate(random(-5deg, 5deg));
+    transform: rotate(var(--img-rot, -2deg));
     padding:
         calc(var(--polaroid-w) * 0.065)
         calc(var(--polaroid-w) * 0.065)
-        calc(var(--polaroid-w) * 0.21);
-    background-color: var(--color-white);
-    border: 0.1em solid var(--color-black);
-    box-shadow:
-        calc(var(--polaroid-w) * 0.04)
-        calc(var(--polaroid-w) * 0.04)
-        0 var(--color-secondary);
+        calc(var(--polaroid-w) * 0.2);
+    background: var(--color-white);
+    border: 0.1rem solid var(--color-black);
+    box-shadow: 0.3rem 0.3rem 0 var(--color-secondary);
 }
 
-.paperclipimg img {
+.card-stack .paperclipimg img {
     display: block;
     width: 100%;
     aspect-ratio: 1 / 1;
     object-fit: cover;
-    border: 0.1em solid var(--color-black);
+    border: 0.1rem solid var(--color-black);
 }
 
-.foldercontent {
-    flex: 1 1 24rem;
+.card-stack .foldercontent {
+    flex: 1 1 20rem;
     min-width: 0;
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    justify-content: center;
     gap: 0.55rem;
 }
 
-.foldercontent .label,
-.foldercontent p:not(.label) {
+.card-stack .foldercontent p {
     margin: 0;
 }
 
-.foldercontent a {
-    align-self: flex-start;
-    margin-top: 0.25rem;
-}
-
-.folder-stack h2 a:focus-visible,
-.foldercontainer a:focus-visible {
-    outline: 0.15rem solid var(--color-secondary);
-    outline-offset: -0.25rem;
-    border-radius: 0.35rem;
-}
-
-/* --- Mobiel (<= 52rem): licht verspringende tabs + compacte zij-polaroid --- */
-@media (max-width: 52rem) {
-    .folder-stack {
-        gap: 1.85rem;
-    }
-
-    /* Subtiele trap-offset zodat je ziet dat het mappen zijn, zonder te botsen met ::before */
-    .folder-stack > li:nth-child(2) h2 { margin-left: 0.75rem; }
-    .folder-stack > li:nth-child(3) h2 { margin-left: 1.5rem; }
-    .folder-stack > li:nth-child(4) h2 { margin-left: 2.25rem; }
-
-    .foldercontainer {
-        display: grid;
-        grid-template-columns: 6.25rem 1fr;
-        grid-template-areas:
-            "photo meta"
-            "body  body"
-            "cta   cta";
-        align-items: start;
-        gap: 0.85rem 1rem;
-        padding: 1rem 1rem 1.35rem;
-        border-radius: 0.5rem;
-    }
-
-    .folder-stack > li:first-child .foldercontainer {
-        border-top-left-radius: 0;
-    }
-
-    .paperclipimg {
-        grid-area: photo;
-        --polaroid-w: 6.25rem;
-        transform: rotate(-3deg);
-    }
-
-    .foldercontent {
-        display: contents;
-    }
-
-    .foldercontent .label {
-        grid-area: meta;
-        align-self: center;
-        font-size: 0.85rem;
-        line-height: 1.35;
-    }
-
-    .foldercontent p:not(.label) {
-        grid-area: body;
-        font-size: 0.95rem;
-        line-height: 1.55;
-    }
-
-    .foldercontent a.button {
-        grid-area: cta;
-        justify-self: start;
-    }
-}
-
-/* --- Scroll-driven stack (alleen bij ondersteuning én geen reduced motion) --- */
 @supports (animation-timeline: view()) {
     @media (prefers-reduced-motion: no-preference) {
-        html {
-            scroll-behavior: smooth;
-            timeline-scope: --stage;
-            scroll-snap-type: none;
-            animation: toggle-snap linear;
-            animation-timeline: --stage;
-            animation-range:
-                contain calc(-1 * var(--top-stick) + 4px)
-                contain calc(-1 * var(--top-stick) + var(--total-scroll) - 4px);
+        .card-stack > li {
+            --from: calc(15% + (var(--i) * 75% / var(--items)));
+            --to: calc(15% + ((var(--i) + 1) * 75% / var(--items)));
+
+            animation: peel-fan-card linear both;
+            animation-timeline: --stack-track;
+            animation-range: cover var(--from) cover var(--to);
         }
 
-        @keyframes toggle-snap {
-            0%, 100% {
-                scroll-snap-type: y proximity;
+        .card-stack > li:not(:last-child) {
+            animation-name: peel-fan-card;
+        }
+
+        .card-stack > li:last-child {
+            animation-name: settle-last-card;
+        }
+
+        @keyframes peel-fan-card {
+            0% {
+                transform:
+                    translateX(calc((var(--i) - (var(--items) - 1) / 2) * -1.4rem))
+                    translateY(calc(var(--i) * 0.45rem))
+                    rotate(calc((var(--i) - (var(--items) - 1) / 2) * -2.2deg))
+                    scale(1);
+            }
+            32% {
+                transform:
+                    translateX(0)
+                    translateY(calc(var(--i) * 0.2rem))
+                    rotate(0deg)
+                    scale(1.04);
+            }
+            52% {
+                transform:
+                    translateX(0)
+                    translateY(-14svh)
+                    rotate(0deg)
+                    scale(1.04);
+            }
+            100% {
+                transform:
+                    translateX(0)
+                    translateY(calc(-105svh - var(--folder-h)))
+                    rotate(0deg)
+                    scale(1.04);
             }
         }
 
-        .folder-stage {
-            height: calc(var(--folder-h) + var(--total-scroll));
-            view-timeline-name: --stage;
-            view-timeline-axis: block;
-        }
-
-        .scroll-anchors > span {
-            top: calc(var(--i) * var(--scroll-step));
-            scroll-snap-align: start;
-            scroll-margin-top: var(--top-stick);
-        }
-
-        .folder-stack {
-            display: grid;
-            gap: 0;
-            height: 100%;
-            padding-bottom: 4em;
-        }
-
-        .folder-stack::after {
-            content: "";
-            grid-area: 1 / 1;
-            position: sticky;
-            top: calc(var(--top-stick) + var(--folder-h) - 3rem);
-            margin-top: calc(var(--folder-h) - 3rem);
-            align-self: start;
-            z-index: 20;
-            height: 3rem;
-            border-radius: 0.5rem 0.5rem 0.2rem 0.2rem;
-            transform-origin: bottom center;
-            pointer-events: none;
-            background-color: var(--color-primary);
-            border: 0.1rem solid var(--color-secondary);
-            transform: translateY(1.5rem) perspective(40rem) rotateX(-15deg);
-        }
-
-        .folder-stack > li {
-            grid-area: 1 / 1;
-            position: sticky;
-            top: var(--top-stick);
-            align-self: start;
-            z-index: calc(var(--i) + 1);
-            transform: rotate(calc(var(--rot, 0deg) * var(--desktop)));
-            backface-visibility: hidden;
-            -webkit-backface-visibility: hidden;
-            transition: translate 0.2s ease;
-            pointer-events: none;
-        }
-
-        .folder-stack > li:nth-child(4n + 2) { transform-origin: 75% 30%; }
-        .folder-stack > li:nth-child(4n + 3) { transform-origin: 60% 70%; }
-        .folder-stack > li:nth-child(4n + 4) { transform-origin: 35% 60%; }
-        .folder-stack > li:nth-child(4n + 5) { transform-origin: 25% 40%; }
-
-        .folder-stack > li:has(h2 a:hover) {
-            translate: 0 calc(-0.25rem * var(--desktop));
-        }
-
-        .folder-stack article {
-            height: var(--folder-h);
-        }
-
-        .folder-stack > li + li article {
-            will-change: transform, clip-path;
-            transform: translateY(var(--scroll-step));
-            clip-path: inset(calc(-0.4rem * var(--desktop)) -0.4rem var(--scroll-step) -0.4rem);
-            animation: folder-slide linear both;
-            animation-timeline: --stage;
-            animation-range:
-                contain calc(-1 * var(--top-stick) + ((var(--i) - 1) * var(--scroll-step)))
-                contain calc(-1 * var(--top-stick) + (var(--i) * var(--scroll-step)));
-        }
-
-        @keyframes folder-slide {
-            to {
-                transform: translateY(0);
-                clip-path: inset(-0.4rem -0.4rem -0.4rem -0.4rem);
+        @keyframes settle-last-card {
+            0% {
+                transform:
+                    translateX(calc((var(--i) - (var(--items) - 1) / 2) * -1.4rem))
+                    translateY(calc(var(--i) * 0.45rem))
+                    rotate(calc((var(--i) - (var(--items) - 1) / 2) * -2.2deg))
+                    scale(1);
+            }
+            32%, 100% {
+                transform:
+                    translateX(0)
+                    translateY(0)
+                    rotate(0deg)
+                    scale(1.04);
             }
         }
+    }
+}
 
-        .folder-stack h2 {
-            margin: 0 0 -0.11rem clamp(calc(2rem * var(--i)), calc((100vw - 32rem) * var(--i) * 0.35), var(--tab-x, 0px));
-            pointer-events: auto;
-        }
+@media (max-width: 52rem) {
+    main > h1 {
+        position: static;
+        translate: none;
+        margin: 2rem auto 1.5rem;
+    }
 
-        .folder-stack h2 a {
-            padding: 0 clamp(0.75rem, 2vw, 1rem);
-        }
+    .stack-track {
+        height: auto;
+        view-timeline-name: none;
+    }
 
-        .folder-stack h2 a::before {
-            font-size: calc(1em * var(--desktop));
-            margin-right: calc(0.45rem * var(--desktop));
-            opacity: var(--desktop);
-        }
+    .stack-sticky {
+        position: static;
+        height: auto;
+    }
 
-        .folder-stack h2::before {
-            right: -2.5rem;
-            width: 6rem;
-            transform: skewX(40deg);
-        }
+    .card-stack {
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+        height: auto;
+    }
 
-        .foldercontainer {
-            display: flex;
-            padding-bottom: 4.75rem;
-            border-radius: 0.5rem;
-            pointer-events: auto;
-        }
+    .card-stack > li {
+        width: 100%;
+        transform: none;
+        animation: none;
+    }
 
-        .folder-stack > li:first-child .foldercontainer {
-            border-top-left-radius: 0;
-        }
-
-        .paperclipimg {
-            transform: rotate(random(-5deg, 5deg));
-        }
-
-        .foldercontent {
-            display: flex;
-        }
-
-        .foldercontent p:not(.label) {
-            --lines: round(nearest, 4 + 5 * var(--desktop), 1);
-            display: -webkit-box;
-            -webkit-box-orient: vertical;
-            -webkit-line-clamp: var(--lines);
-            line-clamp: var(--lines);
-            overflow: hidden;
-        }
-
-        .folder-stack > li:has(:focus-visible) article {
-            transform: translateY(0);
-            clip-path: inset(-0.4rem -0.4rem -0.4rem -0.4rem);
-            animation: none;
-        }
+    .card-stack article {
+        height: auto;
     }
 }
