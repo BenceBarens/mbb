@@ -214,8 +214,67 @@ input, textarea{
 
 @media(prefers-reduced-motion: no-preference){
     *{
-        transition: color 200ms, background-color 200ms, border-color 200ms, text-decoration 200ms, opacity 200ms, position 200ms, transform 200ms, box-shadow 200ms;
+        transition: color 200ms, padding 200ms, background-color 200ms, border-color 200ms, text-decoration 200ms, opacity 200ms, position 200ms, transform 200ms, box-shadow 200ms;
     }
 
-    /* !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! VIEW TRANSITION !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! */
+    @view-transition {
+        navigation: auto;
+    }
+
+    :root {
+        view-transition-name: none;
+    }
+
+    main {
+        view-transition-name: page-main;
+    }
+
+    nav {
+        view-transition-name: site-nav;
+    }
+
+    ::view-transition-group(site-nav) {
+        z-index: 10;
+    }
+
+    ::view-transition-old(site-nav) {
+        display: none;
+    }
+
+    ::view-transition-new(site-nav) {
+        animation: none;
+    }
+
+    ::view-transition-group(page-main) {
+        z-index: 1;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+        ::view-transition-old(page-main),
+        ::view-transition-new(page-main) {
+            animation-duration: 600ms;
+            animation-timing-function: cubic-bezier(0.36, -0.25, 0.3, 1.25);
+            animation-fill-mode: both;
+        }
+
+        ::view-transition-old(page-main) {
+            animation-name: push-out-up;
+        }
+
+        ::view-transition-new(page-main) {
+            animation-name: push-in-from-bottom;
+        }
+    }
+
+    @keyframes push-out-up {
+        to {
+            transform: translateY(-100vh);
+        }
+    }
+
+    @keyframes push-in-from-bottom {
+        from {
+            transform: translateY(100vh);
+        }
+    }
 }
