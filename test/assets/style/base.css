@@ -120,6 +120,22 @@ button{
     padding: 0;
 }
 
+.button{
+    background-color: var(--color-tertiary);
+    color: var(--color-on-tertiary);
+    padding: 0.5em 1em;
+    border-radius: 50em;
+    font-family: moret, serif;
+    font-size: 1.5em;
+    font-weight: bold;
+}
+
+.button:hover{
+    color: var(--color-on-tertiary);
+    text-decoration: underline 0.2rem;
+    padding: 0.5em 1.2em;
+}
+
 input, textarea{
     font-family: inherit;
     resize: vertical;
@@ -128,6 +144,7 @@ input, textarea{
     max-height: 15rem;
     color: inherit;
     cursor: var(--cursor-text);
+    caret-color: var(--color-tertiary);
 }
 
 .label{
