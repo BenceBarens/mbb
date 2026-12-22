@@ -14,13 +14,14 @@ main > h1 {
     --items: 4; /* Tot ca. 8 items */
     --tab-h: 2.75rem;
     --folder-h: clamp(22rem, 48svh, 30rem);
-    --step-scroll: 54rem;
+    --step-scroll: 82rem;
 
     position: relative;
     z-index: 2;
     height: calc(var(--folder-h) + (var(--items) + 1) * var(--step-scroll));
     view-timeline-name: --stack-track;
     view-timeline-axis: block;
+    timeline-scope: --stack-track;
 }
 
 .stack-sticky {
@@ -45,12 +46,8 @@ main > h1 {
     width: min(46rem, 100%);
     margin-inline: auto;
     z-index: calc(var(--items) - var(--i));
-    transform-origin: 50% 60%;
-    transform:
-        translateX(calc((var(--i) - (var(--items) - 1) / 2) * -1.4rem))
-        translateY(calc(var(--i) * 0.45rem))
-        rotate(calc((var(--i) - (var(--items) - 1) / 2) * -2.2deg))
-        scale(1);
+    --stack-y: calc(min(var(--i), 7) * 0.45rem);
+    transform: translateY(var(--stack-y));
 }
 
 .card-stack > li:nth-child(odd) {
@@ -65,6 +62,12 @@ main > h1 {
     display: flex;
     flex-direction: column;
     height: var(--folder-h);
+    transform-origin: 50% 65%;
+    --fan-offset: calc(var(--i) - (var(--items) - 1) / 2);
+    --fan-x: calc(var(--fan-offset) * -3.2rem);
+    --fan-y: calc(var(--i) * 0.95rem);
+    --fan-rot: calc(var(--fan-offset) * -6.5deg);
+    transform: translateX(var(--fan-x)) translateY(var(--fan-y)) rotate(var(--fan-rot)) scale(1);
 }
 
 .card-stack h2 {
@@ -178,68 +181,62 @@ main > h1 {
 
 @supports (animation-timeline: view()) {
     @media (prefers-reduced-motion: no-preference) {
-        .card-stack > li {
-            --from: calc(15% + (var(--i) * 75% / var(--items)));
-            --to: calc(15% + ((var(--i) + 1) * 75% / var(--items)));
-
-            animation: peel-fan-card linear both;
+        /* Fase 1 & 2: snellere waaier -> stampel op article */
+        .card-stack > li article {
+            animation-name: fan-to-stamp;
             animation-timeline: --stack-track;
-            animation-range: cover var(--from) cover var(--to);
+            animation-fill-mode: both;
+            animation-timing-function: linear;
+            animation-range: entry 0% cover 18%;
         }
 
+        @keyframes fan-to-stamp {
+            0% {
+                transform: translateX(var(--fan-x)) translateY(var(--fan-y)) rotate(var(--fan-rot)) scale(1);
+            }
+            65% {
+                transform: translateX(0) translateY(-1.2rem) rotate(0deg) scale(1.06);
+            }
+            100% {
+                transform: translateX(0) translateY(0) rotate(0deg) scale(1);
+            }
+        }
+
+        /* Fase 3: langzamer en breder uitgespreid pellen op li */
         .card-stack > li:not(:last-child) {
-            animation-name: peel-fan-card;
+            animation-name: peel-li;
+            animation-timeline: --stack-track;
+            animation-fill-mode: both;
+            animation-timing-function: linear;
+            animation-range: cover calc(22% + var(--i) * 18%) cover calc(48% + var(--i) * 18%);
         }
 
         .card-stack > li:last-child {
-            animation-name: settle-last-card;
+            animation-name: hold-last-li;
+            animation-timeline: --stack-track;
+            animation-fill-mode: both;
+            animation-timing-function: linear;
+            animation-range: cover 76% cover 96%;
         }
 
-        @keyframes peel-fan-card {
+        @keyframes peel-li {
             0% {
-                transform:
-                    translateX(calc((var(--i) - (var(--items) - 1) / 2) * -1.4rem))
-                    translateY(calc(var(--i) * 0.45rem))
-                    rotate(calc((var(--i) - (var(--items) - 1) / 2) * -2.2deg))
-                    scale(1);
+                transform: translateY(var(--stack-y)) scale(1);
             }
-            32% {
-                transform:
-                    translateX(0)
-                    translateY(calc(var(--i) * 0.2rem))
-                    rotate(0deg)
-                    scale(1.04);
-            }
-            52% {
-                transform:
-                    translateX(0)
-                    translateY(-14svh)
-                    rotate(0deg)
-                    scale(1.04);
+            20% {
+                transform: translateY(calc(var(--stack-y) - 0.5rem)) scale(1.04);
             }
             100% {
-                transform:
-                    translateX(0)
-                    translateY(calc(-105svh - var(--folder-h)))
-                    rotate(0deg)
-                    scale(1.04);
+                transform: translateY(calc(-100svh - var(--folder-h))) scale(1.04);
             }
         }
 
-        @keyframes settle-last-card {
+        @keyframes hold-last-li {
             0% {
-                transform:
-                    translateX(calc((var(--i) - (var(--items) - 1) / 2) * -1.4rem))
-                    translateY(calc(var(--i) * 0.45rem))
-                    rotate(calc((var(--i) - (var(--items) - 1) / 2) * -2.2deg))
-                    scale(1);
+                transform: translateY(var(--stack-y)) scale(1);
             }
-            32%, 100% {
-                transform:
-                    translateX(0)
-                    translateY(0)
-                    rotate(0deg)
-                    scale(1.04);
+            100% {
+                transform: translateY(0) scale(1.04);
             }
         }
     }
@@ -255,6 +252,7 @@ main > h1 {
     .stack-track {
         height: auto;
         view-timeline-name: none;
+        timeline-scope: none;
     }
 
     .stack-sticky {
@@ -277,5 +275,7 @@ main > h1 {
 
     .card-stack article {
         height: auto;
+        transform: none;
+        animation: none;
     }
 }
