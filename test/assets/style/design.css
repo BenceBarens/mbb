@@ -1,85 +1,135 @@
-/* Website Made by Bence (All rights reserved © 2018 Bence Barens) */
+:root {
+    --card-width: min(46rem, calc(100% - 2rem));
+    --card-count: 4;
+    --fan-x: clamp(1.5rem, 5vw, 4rem);
+    --fan-y: clamp(2.5rem, 7svh, 5.5rem);
+    --fan-rot: 4.5deg;
+    --peel-y: 115svh;
+}
+
+main {
+    max-width: none;
+    overflow-x: clip;
+}
 
 main > h1 {
-    position: sticky;
-    top: 50%;
-    translate: 0 -50%;
-    margin: 45svh auto;
-    text-align: center;
+    position: fixed;
+    top: 44svh;
+    left: 50%;
     z-index: 1;
-    pointer-events: none;
+    width: calc(100% - 2rem);
+    margin: 0;
+    padding-inline: 1rem;
+    text-align: center;
+    transform-origin: 50% 50%;
+    font-size: clamp(3rem, 6vw, 7rem);
+    opacity: 1;
+    will-change: transform, opacity;
 }
 
-.stack-track {
-    --items: 4; /* Tot ca. 8 items */
-    --tab-h: 2.75rem;
-    --folder-h: clamp(22rem, 48svh, 30rem);
-    --step-scroll: 82rem;
-
-    position: relative;
-    z-index: 2;
-    height: calc(var(--folder-h) + (var(--items) + 1) * var(--step-scroll));
-    view-timeline-name: --stack-track;
-    view-timeline-axis: block;
-    timeline-scope: --stack-track;
+@supports (animation-timeline: scroll()) {
+    main > h1 {
+        animation: h1-intro linear both;
+        animation-timeline: scroll(root);
+        animation-range: 0px 45svh;
+    }
 }
 
-.stack-sticky {
-    position: sticky;
-    top: calc((100svh - var(--folder-h)) / 2);
-    height: var(--folder-h);
+@keyframes h1-intro {
+    0% {
+        opacity: 1;
+        transform: translate3d(-50%, -50%, 0) scale(1) translateY(0);
+    }
+
+    100% {
+        opacity: 0;
+        transform: translate3d(-50%, -50%, 0) scale(0.8) translateY(-50%);
+    }
 }
 
-.card-stack {
+main > ul {
+    --stack-card-height: clamp(24rem, 54svh, 34rem);
     list-style: none;
     margin: 0;
-    padding: 0;
-    display: grid;
-    height: 100%;
+    padding: clamp(46svh, 54svh, 60svh) 0 0;
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    height: calc(var(--stack-card-height) + var(--card-count) * 100svh - 45svh);
     counter-reset: folder;
     isolation: isolate;
 }
 
-.card-stack > li {
-    grid-area: 1 / 1;
+main > ul > li {
+    --idx: calc(var(--i) - 1);
+    --fan-offset: calc(var(--idx) - (var(--card-count) - 1) / 2);
+    --fan: 0;
+    --stack-rank: 0;
+    --peel: 0;
+
+    position: sticky;
+    top: calc((100svh - min(var(--stack-card-height), 82svh)) / 2);
     counter-increment: folder;
-    width: min(46rem, 100%);
+    box-sizing: border-box;
+    width: var(--card-width);
+    max-width: calc(100% - 2rem);
     margin-inline: auto;
-    z-index: calc(var(--items) - var(--i));
-    --stack-y: calc(min(var(--i), 7) * 0.45rem);
-    transform: translateY(var(--stack-y));
+    margin-top: calc(var(--stack-card-height) * -1);
+    z-index: calc(var(--card-count) - var(--idx));
+    transform-origin: 50% 90%;
+    transform:
+        translate3d(
+            calc(var(--fan) * var(--fan-offset) * var(--fan-x)),
+            calc(
+                var(--fan) * var(--fan-y)
+                - var(--stack-rank) * 1.15rem
+                - var(--peel) * var(--peel-y)
+            ),
+            0
+        )
+        rotate(calc(var(--fan) * var(--fan-offset) * var(--fan-rot)))
+        scale(calc(1 - var(--stack-rank) * 0.03));
+    will-change: transform;
 }
 
-.card-stack > li:nth-child(odd) {
+main > ul > li:first-child {
+    margin-top: 0;
+}
+
+main > ul > li:nth-child(odd) {
     --card-bg: var(--color-primary);
 }
 
-.card-stack > li:nth-child(even) {
+main > ul > li:nth-child(even) {
     --card-bg: color-mix(in srgb, var(--color-primary) 92%, var(--color-secondary));
 }
 
-.card-stack article {
+main > ul article {
+    box-sizing: border-box;
     display: flex;
     flex-direction: column;
-    height: var(--folder-h);
-    transform-origin: 50% 65%;
-    --fan-offset: calc(var(--i) - (var(--items) - 1) / 2);
-    --fan-x: calc(var(--fan-offset) * -3.2rem);
-    --fan-y: calc(var(--i) * 0.95rem);
-    --fan-rot: calc(var(--fan-offset) * -6.5deg);
-    transform: translateX(var(--fan-x)) translateY(var(--fan-y)) rotate(var(--fan-rot)) scale(1);
+    width: 100%;
+    height: var(--stack-card-height);
+    isolation: isolate;
 }
 
-.card-stack h2 {
+main > ul h2 {
     order: 1;
     align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
     position: relative;
-    z-index: 2;
+    z-index: 3;
+    box-sizing: border-box;
     width: fit-content;
+    max-width: calc(100% - 4.5rem);
     margin: 0 0 -0.1rem 0;
-    height: var(--tab-h);
-    line-height: var(--tab-h);
+    padding: 0 0.9rem;
+    height: 2.75rem;
+    line-height: 2.75rem;
     white-space: nowrap;
+    text-decoration: none;
+    font-size: clamp(1rem, 2vw, 1.25rem);
     background: var(--card-bg);
     color: var(--color-on-primary);
     border: 0.1rem solid var(--color-secondary);
@@ -87,25 +137,14 @@ main > h1 {
     border-radius: 0.5rem 0.5rem 0 0;
 }
 
-.card-stack h2 a {
-    display: inline-flex;
-    align-items: center;
-    width: auto;
-    height: 100%;
-    padding: 0 0.9rem;
-    text-decoration: none;
-    font-size: clamp(1rem, 2vw, 1.25rem);
-}
-
-.card-stack h2 a::before {
+main > ul h2::before {
     content: counter(folder, decimal-leading-zero);
     font-variant-numeric: tabular-nums;
     color: var(--color-tertiary);
-    margin-right: 0.45rem;
-    font-size: 0.85em;
+    margin-right: 0.5rem;
 }
 
-.card-stack h2::before {
+main > ul h2::after {
     content: "";
     position: absolute;
     top: -0.1rem;
@@ -121,16 +160,18 @@ main > h1 {
     transform-origin: bottom left;
 }
 
-.card-stack .foldercontainer {
+main > ul article > div {
     order: 2;
+    position: relative;
+    z-index: 2;
+    box-sizing: border-box;
+    width: 100%;
     flex: 1 1 auto;
-    min-height: 0;
     container-type: inline-size;
     display: flex;
-    flex-wrap: wrap;
     align-items: center;
-    gap: 1.25rem clamp(1.5rem, 4cqi, 3rem);
-    padding: clamp(1.25rem, 3svh, 2rem) clamp(1.25rem, 5cqi, 3.25rem) 2.25rem;
+    gap: clamp(1.1rem, 3cqi, 2.5rem);
+    padding: clamp(1rem, 2.5svh, 1.75rem) clamp(1.1rem, 4cqi, 2.75rem) 2rem;
     background-color: var(--card-bg);
     background-image: repeating-linear-gradient(
         to bottom,
@@ -142,140 +183,111 @@ main > h1 {
     border: 0.1rem solid var(--color-secondary);
     border-radius: 0 0.5rem 0.5rem 0.5rem;
     box-shadow: 0.35rem 0.45rem 0 var(--color-secondary);
-    overflow: hidden;
 }
 
-.card-stack .paperclipimg {
-    --polaroid-w: clamp(8rem, 25cqi, 12.5rem);
-    flex: 0 0 var(--polaroid-w);
+main > ul article > div > div:first-child {
+    --polaroid-size: clamp(10rem, 30cqi, 16.5rem);
+    box-sizing: border-box;
+    flex: 0 0 var(--polaroid-size);
+    width: var(--polaroid-size);
+    max-width: 100%;
     transform: rotate(var(--img-rot, -2deg));
     padding:
-        calc(var(--polaroid-w) * 0.065)
-        calc(var(--polaroid-w) * 0.065)
-        calc(var(--polaroid-w) * 0.2);
+        calc(var(--polaroid-size) * 0.065)
+        calc(var(--polaroid-size) * 0.065)
+        calc(var(--polaroid-size) * 0.2);
     background: var(--color-white);
     border: 0.1rem solid var(--color-black);
     box-shadow: 0.3rem 0.3rem 0 var(--color-secondary);
 }
 
-.card-stack .paperclipimg img {
+main > ul article > div > div:first-child img {
     display: block;
     width: 100%;
+    height: auto;
     aspect-ratio: 1 / 1;
     object-fit: cover;
     border: 0.1rem solid var(--color-black);
 }
 
-.card-stack .foldercontent {
-    flex: 1 1 20rem;
+main > ul article > div > div:last-child {
+    box-sizing: border-box;
+    flex: 1 1 0;
     min-width: 0;
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: 0.55rem;
+    gap: 0.5rem;
 }
 
-.card-stack .foldercontent p {
-    margin: 0;
+main > ul article > div > div:last-child p {
+    margin: 0.1em 0;
 }
 
-@supports (animation-timeline: view()) {
-    @media (prefers-reduced-motion: no-preference) {
-        /* Fase 1 & 2: snellere waaier -> stampel op article */
-        .card-stack > li article {
-            animation-name: fan-to-stamp;
-            animation-timeline: --stack-track;
-            animation-fill-mode: both;
-            animation-timing-function: linear;
-            animation-range: entry 0% cover 18%;
-        }
-
-        @keyframes fan-to-stamp {
-            0% {
-                transform: translateX(var(--fan-x)) translateY(var(--fan-y)) rotate(var(--fan-rot)) scale(1);
-            }
-            65% {
-                transform: translateX(0) translateY(-1.2rem) rotate(0deg) scale(1.06);
-            }
-            100% {
-                transform: translateX(0) translateY(0) rotate(0deg) scale(1);
-            }
-        }
-
-        /* Fase 3: langzamer en breder uitgespreid pellen op li */
-        .card-stack > li:not(:last-child) {
-            animation-name: peel-li;
-            animation-timeline: --stack-track;
-            animation-fill-mode: both;
-            animation-timing-function: linear;
-            animation-range: cover calc(22% + var(--i) * 18%) cover calc(48% + var(--i) * 18%);
-        }
-
-        .card-stack > li:last-child {
-            animation-name: hold-last-li;
-            animation-timeline: --stack-track;
-            animation-fill-mode: both;
-            animation-timing-function: linear;
-            animation-range: cover 76% cover 96%;
-        }
-
-        @keyframes peel-li {
-            0% {
-                transform: translateY(var(--stack-y)) scale(1);
-            }
-            20% {
-                transform: translateY(calc(var(--stack-y) - 0.5rem)) scale(1.04);
-            }
-            100% {
-                transform: translateY(calc(-100svh - var(--folder-h))) scale(1.04);
-            }
-        }
-
-        @keyframes hold-last-li {
-            0% {
-                transform: translateY(var(--stack-y)) scale(1);
-            }
-            100% {
-                transform: translateY(0) scale(1.04);
-            }
-        }
-    }
+main > ul article > div > div:last-child a {
+    margin-top: 0.5em;
+    margin-left: auto;
 }
 
 @media (max-width: 52rem) {
+    :root {
+        --fan-x: clamp(2.25rem, 12vw, 4.5rem);
+        --fan-y: 3.5rem;
+        --fan-rot: 3.5deg;
+    }
+
+    main > ul {
+        padding-top: clamp(44svh, 52svh, 58svh);
+    }
+
+    main > ul article > div {
+        flex-direction: column;
+        align-items: center;
+        gap: 1rem;
+    }
+
+    main > ul article > div > div:first-child {
+        --polaroid-size: clamp(9rem, 46cqi, 13.5rem);
+        flex: 0 0 auto;
+        width: var(--polaroid-size);
+        max-width: 100%;
+    }
+
+    main > ul article > div > div:last-child {
+        width: 100%;
+        flex: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
     main > h1 {
         position: static;
-        translate: none;
-        margin: 2rem auto 1.5rem;
+        left: auto;
+        top: auto;
+        width: auto;
+        margin: 2rem auto;
+        opacity: 1;
+        transform: none;
+        animation: none;
+        will-change: auto;
     }
 
-    .stack-track {
+    main > ul {
+        --stack-card-height: auto;
+        padding-top: 0;
         height: auto;
-        view-timeline-name: none;
-        timeline-scope: none;
+        display: grid;
+        gap: 2rem;
     }
 
-    .stack-sticky {
+    main > ul > li {
         position: static;
-        height: auto;
-    }
-
-    .card-stack {
-        display: flex;
-        flex-direction: column;
-        gap: 1.5rem;
-        height: auto;
-    }
-
-    .card-stack > li {
-        width: 100%;
+        margin-top: 0;
         transform: none;
-        animation: none;
+        will-change: auto;
     }
 
-    .card-stack article {
+    main > ul article {
         height: auto;
-        transform: none;
-        animation: none;
     }
 }

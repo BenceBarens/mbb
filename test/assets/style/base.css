@@ -183,7 +183,7 @@ input, textarea{
 /* SKIP TO MAIN ------------------------------------------- */
 
 #skipbar{
-    position: absolute;
+    position: fixed;
     left: -9999px;
     z-index: 999;
     background-color: var(--color-primary);
