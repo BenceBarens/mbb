@@ -1,88 +1,49 @@
-/* Website Made by Bence (All rights reserved © 2018 Bence Barens) */
-main {
-    timeline-scope: --stack-track;
-}
-
-main > h1 {
-    position: sticky;
-    top: 50%;
-    translate: 0 -50%;
-    margin: 10svh auto 0;
-    text-align: center;
-    z-index: 1;
-    pointer-events: none;
-}
-
-.stack-track {
-    position: relative;
-    z-index: 2;
-    height: calc(clamp(22rem, 48svh, 30rem) + 9 * 135rem);
-    view-timeline-name: --stack-track;
-    view-timeline-axis: block;
-}
-
-.stack-sticky {
-    position: sticky;
-    top: calc((100svh - clamp(22rem, 48svh, 30rem)) / 2);
-    height: clamp(22rem, 48svh, 30rem);
-}
-
-.card-stack {
+main > ul {
     list-style: none;
     margin: 0;
     padding: 0;
     display: grid;
-    height: 100%;
+    gap: 2rem;
     counter-reset: folder;
-    isolation: isolate;
 }
 
-.card-stack > li {
-    grid-area: 1 / 1;
+main > ul > li {
     counter-increment: folder;
     width: min(46rem, 100%);
     margin-inline: auto;
-    z-index: calc(8 - var(--i));
-    --depth-scale: calc(1 - (var(--i) * 0.035));
-    --queue-y: calc(var(--i) * -0.75rem);
-    scale: var(--depth-scale);
+    position: sticky;
 }
 
-.card-stack > li:nth-child(odd) {
+main > ul > li:nth-child(odd) {
     --card-bg: var(--color-primary);
 }
 
-.card-stack > li:nth-child(even) {
+main > ul > li:nth-child(even) {
     --card-bg: color-mix(in srgb, var(--color-primary) 92%, var(--color-secondary));
 }
 
-.card-peel {
-    height: 100%;
-}
-
-.card-stack article {
+main > ul article {
     display: flex;
     flex-direction: column;
-    height: clamp(22rem, 48svh, 30rem);
     isolation: isolate;
-    transform-origin: 50% 100%;
-    transform:
-        translateY(140vh)
-        translateX(calc((var(--i) - 3.5) * -3.2rem))
-        rotate(calc((var(--i) - 3.5) * -5.5deg));
 }
 
-.card-stack h2 {
+main > ul h2 {
     order: 1;
     align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
     position: relative;
     z-index: 3;
     isolation: isolate;
     width: fit-content;
     margin: 0 0 -0.1rem 0;
+    padding: 0 0.9rem;
     height: 2.75rem;
     line-height: 2.75rem;
     white-space: nowrap;
+    text-decoration: none;
+    font-size: clamp(1rem, 2vw, 1.25rem);
     background: var(--card-bg);
     color: var(--color-on-primary);
     border: 0.1rem solid var(--color-secondary);
@@ -90,32 +51,19 @@ main > h1 {
     border-radius: 0.5rem 0.5rem 0 0;
 }
 
-.card-stack h2 a {
-    display: inline-flex;
-    align-items: center;
-    position: relative;
-    z-index: 2;
-    width: auto;
-    height: 100%;
-    padding: 0 0.9rem;
-    text-decoration: none;
-    font-size: clamp(1rem, 2vw, 1.25rem);
-}
-
-.card-stack h2 a::before {
+main > ul h2::before {
     content: counter(folder, decimal-leading-zero);
     font-variant-numeric: tabular-nums;
     color: var(--color-tertiary);
-    margin-right: 0.45rem;
-    font-size: 0.85em;
+    margin-right: 0.5rem;
 }
 
-.card-stack h2::before {
+main > ul h2::after {
     content: "";
     position: absolute;
     top: -0.1rem;
     right: -2.1rem;
-    z-index: 1;
+    z-index: -1;
     width: 4.5rem;
     height: calc(100% + 0.1rem);
     background: var(--card-bg);
@@ -126,12 +74,10 @@ main > h1 {
     transform-origin: bottom left;
 }
 
-.card-stack .foldercontainer {
+main > ul article > div {
     order: 2;
     position: relative;
     z-index: 2;
-    flex: 1 1 auto;
-    min-height: 0;
     container-type: inline-size;
     display: flex;
     flex-wrap: wrap;
@@ -152,19 +98,20 @@ main > h1 {
     overflow: hidden;
 }
 
-.card-stack .paperclipimg {
-    flex: 0 0 clamp(8rem, 25cqi, 12.5rem);
+main > ul article > div > div:first-child {
+    --polaroid-size: clamp(8rem, 25cqi, 12.5rem);
+    flex: 0 0 var(--polaroid-size);
     transform: rotate(var(--img-rot, -2deg));
     padding:
-        calc(clamp(8rem, 25cqi, 12.5rem) * 0.065)
-        calc(clamp(8rem, 25cqi, 12.5rem) * 0.065)
-        calc(clamp(8rem, 25cqi, 12.5rem) * 0.2);
+        calc(var(--polaroid-size) * 0.065)
+        calc(var(--polaroid-size) * 0.065)
+        calc(var(--polaroid-size) * 0.2);
     background: var(--color-white);
     border: 0.1rem solid var(--color-black);
     box-shadow: 0.3rem 0.3rem 0 var(--color-secondary);
 }
 
-.card-stack .paperclipimg img {
+main > ul article > div > div:first-child img {
     display: block;
     width: 100%;
     aspect-ratio: 1 / 1;
@@ -172,7 +119,7 @@ main > h1 {
     border: 0.1rem solid var(--color-black);
 }
 
-.card-stack .foldercontent {
+main > ul article > div > div:last-child {
     flex: 1 1 20rem;
     min-width: 0;
     display: flex;
@@ -181,147 +128,11 @@ main > h1 {
     gap: 0.55rem;
 }
 
-.card-stack .foldercontent p {
-    margin: 0;
+main > ul article > div > div:last-child p {
+    margin: 0.1em 0;
 }
 
-@supports (animation-timeline: view()) {
-    @media (prefers-reduced-motion: no-preference) {
-        .card-stack > li article {
-            animation-name: fan-to-stamp;
-            animation-timeline: --stack-track;
-            animation-fill-mode: both;
-            animation-timing-function: linear;
-            animation-range: entry 0% cover 7%;
-        }
-
-        @keyframes fan-to-stamp {
-            0% {
-                transform:
-                    translateY(140vh)
-                    translateX(calc((var(--i) - 3.5) * -3.2rem))
-                    rotate(calc((var(--i) - 3.5) * -5.5deg));
-            }
-            75% {
-                transform:
-                    translateY(14vh)
-                    translateX(calc((var(--i) - 3.5) * -0.32rem))
-                    rotate(calc((var(--i) - 3.5) * -0.55deg));
-            }
-            100% {
-                transform: translateY(0) translateX(0) rotate(0deg);
-            }
-        }
-
-        .card-stack > li {
-            animation-name: approach-scale, queue-y;
-            animation-timeline: --stack-track, --stack-track;
-            animation-fill-mode: both, both;
-            animation-timing-function: linear, linear;
-        }
-
-        .card-stack > li:nth-child(1) { animation-range: entry 0% cover 18%, entry 0% cover 18%; }
-        .card-stack > li:nth-child(2) { animation-range: entry 0% cover 29%, entry 0% cover 29%; }
-        .card-stack > li:nth-child(3) { animation-range: entry 0% cover 40%, entry 0% cover 40%; }
-        .card-stack > li:nth-child(4) { animation-range: entry 0% cover 51%, entry 0% cover 51%; }
-        .card-stack > li:nth-child(5) { animation-range: entry 0% cover 62%, entry 0% cover 62%; }
-        .card-stack > li:nth-child(6) { animation-range: entry 0% cover 73%, entry 0% cover 73%; }
-        .card-stack > li:nth-child(7) { animation-range: entry 0% cover 84%, entry 0% cover 84%; }
-        .card-stack > li:nth-child(8) { animation-range: entry 0% cover 95%, entry 0% cover 95%; }
-
-        @keyframes approach-scale {
-            0% {
-                scale: calc(var(--depth-scale) * 0.94);
-            }
-            100% {
-                scale: 1.06;
-            }
-        }
-
-        @keyframes queue-y {
-            0% {
-                translate: 0 0;
-            }
-            20% {
-                translate: 0 var(--queue-y);
-            }
-            100% {
-                translate: 0 0;
-            }
-        }
-
-        .card-peel {
-            animation-name: peel-card;
-            animation-timeline: --stack-track;
-            animation-fill-mode: both;
-            animation-timing-function: linear;
-        }
-
-        .card-stack > li:nth-child(1) .card-peel { animation-range: contain 0% contain 18%; }
-        .card-stack > li:nth-child(2) .card-peel { animation-range: contain 14% contain 29%; }
-        .card-stack > li:nth-child(3) .card-peel { animation-range: contain 25% contain 40%; }
-        .card-stack > li:nth-child(4) .card-peel { animation-range: contain 36% contain 51%; }
-        .card-stack > li:nth-child(5) .card-peel { animation-range: contain 47% contain 62%; }
-        .card-stack > li:nth-child(6) .card-peel { animation-range: contain 58% contain 73%; }
-        .card-stack > li:nth-child(7) .card-peel { animation-range: contain 69% contain 84%; }
-        .card-stack > li:nth-child(8) .card-peel { animation-range: contain 80% contain 100%; }
-
-        @keyframes peel-card {
-            0% {
-                translate: 0 0;
-            }
-            20% {
-                translate: 0 -0.5rem;
-            }
-            100% {
-                translate: 0 calc(-100svh - clamp(22rem, 48svh, 30rem));
-            }
-        }
-    }
-}
-
-@media (max-width: 52rem) {
-    main > h1 {
-        position: static;
-        translate: none;
-        margin: 2rem auto 1.5rem;
-    }
-
-    .stack-track {
-        height: auto;
-        view-timeline-name: none;
-        timeline-scope: none;
-    }
-
-    .stack-sticky {
-        position: static;
-        height: auto;
-    }
-
-    .card-stack {
-        display: flex;
-        flex-direction: column;
-        gap: 1.5rem;
-        height: auto;
-    }
-
-    .card-stack > li {
-        width: 100%;
-        translate: none;
-        scale: none;
-        transform: none;
-        animation: none;
-    }
-
-    .card-peel {
-        height: auto;
-        translate: none;
-        animation: none;
-    }
-
-    .card-stack article {
-        height: auto;
-        transform: none;
-        animation: none;
-    }
+main > ul article > div > div:last-child a {
+    margin-top: 0.5em;
+    margin-left: auto;
 }
