@@ -74,6 +74,7 @@ body::after{
     -webkit-tap-highlight-color: transparent;
     box-sizing: border-box;
     text-wrap: pretty;
+    text-underline-offset: 0.1em;
 }
 
 *::selection{
@@ -128,6 +129,8 @@ button{
     font-family: moret, serif;
     font-size: 1.5em;
     font-weight: bold;
+    text-decoration: underline 0;
+    text-decoration-color: var(--color-tertiary);
 }
 
 .button:hover{
@@ -145,6 +148,14 @@ input, textarea{
     color: inherit;
     cursor: var(--cursor-text);
     caret-color: var(--color-tertiary);
+    border: none;
+    border-bottom: 0.2rem solid var(--color-tertiary);
+    background: none;
+}
+
+input:focus, textarea:focus{
+    outline: none;
+    border-bottom: 0.2rem solid var(--color-on-primary);
 }
 
 .label{

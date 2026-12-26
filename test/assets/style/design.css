@@ -12,23 +12,32 @@ main {
     overflow-x: clip;
 }
 
-main > h1 {
+.hero{
     position: fixed;
     top: 44svh;
     left: 50%;
     z-index: 1;
+    will-change: transform, opacity;
+    opacity: 1;
+    text-align: center;
     width: calc(100% - 2rem);
+}
+
+.hero h1 {
+    width: 100%;
     margin: 0;
     padding-inline: 1rem;
-    text-align: center;
     transform-origin: 50% 50%;
     font-size: clamp(3rem, 6vw, 7rem);
-    opacity: 1;
-    will-change: transform, opacity;
+}
+
+.hero p{
+    font-size: 1.2em;
+    margin: 1em auto;
 }
 
 @supports (animation-timeline: scroll()) {
-    main > h1 {
+    .hero {
         animation: h1-intro linear both;
         animation-timeline: scroll(root);
         animation-range: 0px 45svh;
