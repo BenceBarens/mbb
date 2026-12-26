@@ -1,2 +1,78 @@
 /* Website Made by Bence (All rights reserved © 2018 Bence Barens) */
 
+main {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    max-width: none;
+    gap: 2em;
+    row-gap: 0;
+}
+
+main > div{
+    flex: 1 1 20rem;
+    max-width: 35rem;
+}
+
+h1{
+    max-width: 30rem;
+}
+
+main > div ul{
+    list-style: none;
+    padding: 0;
+}
+
+form{
+    flex: 1 1 20rem;
+    max-width: 35rem;
+    display: flex;
+    flex-direction: column;
+    margin-top: 5em;
+}
+
+form label{
+    cursor: var(--cursor-text);
+}
+
+input, textarea{
+    width: 100%;
+    font-size: 1.1rem;
+    margin-bottom: 3rem;
+    margin-top: 0.5rem;
+}
+
+form button{
+    width: fit-content;
+    align-self: flex-end;
+}
+
+.bevestiging{
+    display: none;
+    width: 35rem;
+    font-size: 1.2rem;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+@media (max-width: 500px) {
+    h1{
+        text-align: center;
+        font-size: 3.5em;
+    }
+
+    main section{
+        display: none;
+    }
+
+    main > div, main > p{
+        flex: auto;
+        height: fit-content;
+    }
+
+    form{
+        margin-top: 0;
+        margin-bottom: 2em;
+    }
+}
