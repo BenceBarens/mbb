@@ -25,6 +25,9 @@
     --cursor-hover: url('data:image/svg+xml,<svg width="51" height="51" viewBox="0 0 51 51" fill="none" xmlns="http://www.w3.org/2000/svg"><g filter="url(%23a)"><g clip-path="url(%23b)"><rect x="4.7" y="4.7" width="40" height="40" rx="20" fill="%2320343e"/><path d="M16.169 16.865a1.9 1.9 0 0 1 2.687 0 7.75 7.75 0 0 0 10.963 0 1.9 1.9 0 0 1 1.592-.538 1.9 1.9 0 0 1 1.208 3.238l-.04.039a7.75 7.75 0 0 0 .026 10.936 1.9 1.9 0 0 1-2.687 2.687 11.5 11.5 0 0 1-3.37-7.592l-16.93 16.93a1.9 1.9 0 0 1-2.687-2.687l16.954-16.954a11.5 11.5 0 0 1-7.716-3.372 1.9 1.9 0 0 1 0-2.687" fill="%23f7f4ed"/></g><rect x="5.7" y="5.7" width="38" height="38" rx="19" stroke="%23f7f4ed" stroke-width="2"/></g><defs><clipPath id="b"><rect x="4.7" y="4.7" width="40" height="40" rx="20" fill="%23fff"/></clipPath><filter id="a" x="0" y="0" width="50.4" height="50.4" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feColorMatrix in="SourceAlpha" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/><feMorphology radius=".2" operator="dilate" in="SourceAlpha" result="effect1_dropShadow_79_20"/><feOffset dx=".5" dy=".5"/><feGaussianBlur stdDeviation="2.5"/><feComposite in2="hardAlpha" operator="out"/><feColorMatrix values="0 0 0 0 0.12549 0 0 0 0 0.203922 0 0 0 0 0.243137 0 0 0 1 0"/><feBlend in2="BackgroundImageFix" result="effect1_dropShadow_79_20"/><feBlend in="SourceGraphic" in2="effect1_dropShadow_79_20" result="shape"/></filter></defs></svg>') 25.5 25.5, auto;
     --cursor-grab: url('data:image/svg+xml,<svg width="51" height="51" viewBox="0 0 51 51" fill="none" xmlns="http://www.w3.org/2000/svg"><g filter="url(%23a)"><rect x="4.7" y="4.7" width="40" height="40" rx="20" fill="%2320343e"/><rect x="5.7" y="5.7" width="38" height="38" rx="19" stroke="%23f7f4ed" stroke-width="2"/><path d="M30.743 34.5a1.5 1.5 0 0 1-1.5 1.5 3.324 3.324 0 0 0-3.321 3.213l.003.138a1.5 1.5 0 0 1-2.97.293 1.5 1.5 0 0 1-.036-.319q0-.057.003-.112a3.324 3.324 0 0 0-3.321-3.186 1.5 1.5 0 0 1 0-3c1.22 0 2.358.346 3.324.944V16.118q.001-.06.007-.116c-.968.6-2.109.949-3.331.949a1.5 1.5 0 0 1 0-3 3.324 3.324 0 0 0 3.322-3.213l-.004-.138a1.5 1.5 0 0 1 2.972-.295q.033.155.034.322l-.002.112a3.323 3.323 0 0 0 3.32 3.186 1.5 1.5 0 0 1 0 3 6.3 6.3 0 0 1-3.325-.946q.007.069.007.139v17.824a6.3 6.3 0 0 1 3.318-.941 1.5 1.5 0 0 1 1.5 1.5" fill="%23f7f4ed"/><path d="M14.897 31.297a1.5 1.5 0 0 1-1.5-1.5 3.324 3.324 0 0 0-3.212-3.321l-.139.003a1.5 1.5 0 0 1-.293-2.97q.155-.035.32-.036l.112.003a3.324 3.324 0 0 0 3.186-3.321 1.5 1.5 0 0 1 3 0c0 1.22-.347 2.358-.945 3.324H33.28q.059.001.116.007a6.3 6.3 0 0 1-.95-3.331 1.5 1.5 0 0 1 3 0 3.324 3.324 0 0 0 3.214 3.322l.137-.004a1.5 1.5 0 0 1 .296 2.972 1.5 1.5 0 0 1-.322.034l-.112-.002a3.323 3.323 0 0 0-3.186 3.32 1.5 1.5 0 0 1-3 0c0-1.22.347-2.359.946-3.325a2 2 0 0 1-.14.007H15.457c.596.965.941 2.1.941 3.318a1.5 1.5 0 0 1-1.5 1.5" fill="%23f7f4ed"/></g><defs><filter id="a" x="0" y="0" width="50.4" height="50.4" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feColorMatrix in="SourceAlpha" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/><feMorphology radius=".2" operator="dilate" in="SourceAlpha" result="effect1_dropShadow_81_16"/><feOffset dx=".5" dy=".5"/><feGaussianBlur stdDeviation="2.5"/><feComposite in2="hardAlpha" operator="out"/><feColorMatrix values="0 0 0 0 0.12549 0 0 0 0 0.203922 0 0 0 0 0.243137 0 0 0 1 0"/><feBlend in2="BackgroundImageFix" result="effect1_dropShadow_81_16"/><feBlend in="SourceGraphic" in2="effect1_dropShadow_81_16" result="shape"/></filter></defs></svg>') 25.5 25.5, auto;
     --cursor-text: url('data:image/svg+xml,<svg width="51" height="51" viewBox="0 0 51 51" fill="none" xmlns="http://www.w3.org/2000/svg"><g filter="url(%23a)"><rect x="4.7" y="4.7" width="40" height="40" rx="20" fill="%2320343e"/><rect x="5.7" y="5.7" width="38" height="38" rx="19" stroke="%23f7f4ed" stroke-width="2"/><path d="M17.7 13.53a1.9 1.9 0 0 1 1.9-1.9c1.898 0 3.61.788 4.834 2.052a6.7 6.7 0 0 1 4.81-2.026 1.9 1.9 0 0 1 0 3.8 2.923 2.923 0 0 0-2.922 2.798l.003.1q0 .06-.006.117v12.668q.005.057.006.116 0 .051-.003.101a2.924 2.924 0 0 0 2.921 2.797 1.9 1.9 0 0 1 0 3.8 6.7 6.7 0 0 1-4.81-2.026 6.7 6.7 0 0 1-4.832 2.052 1.9 1.9 0 0 1 0-3.8 2.923 2.923 0 0 0 2.918-2.747V18.381q0-.064.003-.127A2.92 2.92 0 0 0 19.6 15.43a1.9 1.9 0 0 1-1.9-1.9" fill="%23f7f4ed"/></g><defs><filter id="a" x="0" y="0" width="50.4" height="50.4" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feColorMatrix in="SourceAlpha" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/><feMorphology radius=".2" operator="dilate" in="SourceAlpha" result="effect1_dropShadow_81_7"/><feOffset dx=".5" dy=".5"/><feGaussianBlur stdDeviation="2.5"/><feComposite in2="hardAlpha" operator="out"/><feColorMatrix values="0 0 0 0 0.12549 0 0 0 0 0.203922 0 0 0 0 0.243137 0 0 0 1 0"/><feBlend in2="BackgroundImageFix" result="effect1_dropShadow_81_7"/><feBlend in="SourceGraphic" in2="effect1_dropShadow_81_7" result="shape"/></filter></defs></svg>') 25.5 25.5, auto; */
+
+    --font-sans-serif: "Inter", Helvetica, Arial, sans-serif;
+    --font-serif: moret, serif;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -49,7 +52,7 @@ body{
     width: 100%;
     min-height: 90vh;
     margin: 0;
-    font-family: "Inter", Helvetica, Arial, sans-serif;
+    font-family: var(--font-sans-serif);
     font-weight: 500;
     font-style: normal;
     color: var(--color-on-primary);
@@ -84,7 +87,7 @@ body::after{
 }
 
 h1, h2, h3, h4, h5, h6{
-    font-family: moret, serif;
+    font-family: var(--font-serif);
 }
 
 h1{
@@ -126,7 +129,7 @@ button{
     color: var(--color-on-tertiary);
     padding: 0.5em 1em;
     border-radius: 50em;
-    font-family: moret, serif;
+    font-family: var(--font-serif);
     font-size: 1.5em;
     font-weight: bold;
     text-decoration: underline 0;
