@@ -77,7 +77,7 @@ nav ul a{
     position: relative;
     padding: 0.75em 0.5em;
     text-decoration: none;
-    font-family: moret, serif;
+    font-family: var(--font-serif);
     font-weight: bold;
     font-size: clamp(1.2em, 6vw, 1.5em);
     transform: translateY(0) rotate(0);
@@ -130,10 +130,11 @@ footer{
 
 footer p{
     margin: 0;
+    line-height: 1.2;
 }
 
 footer > p{
-    font-family: moret, serif;
+    font-family: var(--font-serif);
     font-weight: bold;
     font-size: clamp(1.6em, 8vw, 2.5em);
     color: var(--color-black);

@@ -3,37 +3,39 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>About • Bence Barens</title>
-    
-    <link rel="stylesheet" href="../assets/style/base.css">
-    <link rel="stylesheet" href="../assets/style/layout.css">
-    <link rel="stylesheet" href="../assets/style/contact.css">
-
-    <script src=">../assets/script/main.js" defer></script>
-
+    <meta property="og:site_name" content="Bence Barens">
     <meta name="author" content="Bence Barens">
+    <title>About • Bence Barens</title>
+    <meta property="og:title" content="About • Bence Barens">
+
     <meta name="description" content="">
-    <meta name="robots" content="index,follow">
+    <meta property="og:description" content="">
+
     <meta name="theme-color" content="#6c837b">
-    
-    <meta property="og:title" content="Bence Barens">
     <meta property="og:type" content="website">
     <meta property="og:image" content="https://bencebarens.nl/assets/media/social.jpg">
-    <meta property="og:description" content="">
-    <meta property="og:site_name" content="Bence Barens">
-    <meta property="og:locale" content="nl_NL">
-    <meta property="og:locale:alternate" content="en_UK">
+    
     <meta property="og:url" content="https://bencebarens.nl/about/">
+    <link rel="canonical" href="https://bencebarens.nl/about/">
 
-    <link rel="apple-touch-icon" sizes="180x180" href="../assets/favicon/apple-touch-icon.png">
-    <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon/favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="../assets/favicon/favicon-16x16.png">
-    <link rel="manifest" href="../assets/favicon/site.webmanifest">
-
+    <meta property="og:locale" content="nl_NL">
+    <meta property="og:locale:alternate" content="en_GB">
     <link rel="alternate" hreflang="nl" href="https://bencebarens.nl/about/">
     <link rel="alternate" hreflang="en" href="https://bencebarens.nl/en/about/">
+    <link rel="alternate" hreflang="x-default" href="https://bencebarens.nl/about/">
+
+    <link rel="stylesheet" href="../assets/style/base.css">
+    <link rel="stylesheet" href="../assets/style/layout.css">
+    <link rel="stylesheet" href="../assets/style/about.css">
+
+    <script src="../assets/script/main.js" defer></script>
+
+    <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../assets/favicon/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="../assets/favicon/apple-touch-icon.png">
+    <link rel="manifest" href="../assets/favicon/site.webmanifest">
 </head>
-<body class="home">
+<body>
     <div id="skipbar">
         <a href="#main">Spring naar hoofdinhoud</a>
         <a href="#nav">Spring naar navigatie</a>
@@ -43,15 +45,35 @@
         <a href="../"><img src="../assets/favicon/favicon.svg" alt="Bence Barens home"></a>
         <div>
             <a href="../" hreflang="nl" lang="nl" aria-current="page">Nederlands</a>
-            <a href="/en" hreflang="en" lang="en">English</a>
+            <a href="../en/about/" hreflang="en" lang="en">English</a>
         </div>
     </header>
 
     <main id="main">
-        <h1 lang="en">About</h1>
-        
+        <div>
+            <h1><span>Ben</span>ce</h1>
+            <div>
+                <p>[Bence Barens]</p>
+                <p>1. Ontwerper, student, gemeenteraadslid & barista.</p>
+            </div>
+            <p>Ik ben een 20-jarige multidisciplinaire grafisch vormgever uit Amstelveen. Als ambitieuze ontwerper lever ik authentieke, inclusieve en toegankelijke ontwerpen, met oog voor de maatschappij. Ik ben altijd op zoek naar nieuwe uitdagingen.</p>
+            <p>Momenteel zit ik in mijn derde jaar van de studie <a href="https://www.hva.nl/opleidingen/communication-and-multimedia-design" target="_blank">Communicatie- en Multimedia Design</a> op de HvA, nadat ik mijn propedeuse cum laude heb behaald. Verder hou ik mij bezig met zo veel mogelijk mensen helpen door hun ideeën vorm te geven. Hiervoor gebruik ik kennis uit mijn opleiding, maar ook vooral vanuit mijn vele jaren aan freelance ervaring. Naast dit alles ben ik ook part-time barista en vooral full-time koffieliefhebber.</p>
+            <p>Ik ben selectief in de opdrachten die ik aanneem. Ik zorg ervoor dat ik volledig achter het project sta en dat we op dezelfde lijn zitten. Dat is tenslotte de enige manier om recht te doen aan de opdracht. Daarnaast ben ik er trots op dat ik nooit AI (kunstmatige intelligentie) inzet voor creatief werk, want alleen op die manier kan ik unieke ontwerpen garanderen die écht aansluiten bij de visie van mijn opdrachtgevers.</p>
+            <p>Benieuwd naar wat ik voor jou kan betekenen? Kijk eens door mijn recente werk heen of neem contact op.</p>
+        </div>
+        <picture>
+            <source
+                media="(prefers-color-scheme: dark)"
+                srcset="../assets/media/about-dark.webp"
+                type="image/webp"
+            />
+            <img
+                src="../assets/media/about-light.webp"
+                alt="" decoding="async"
+            />
+        </picture>
     </main>
-
+    
     <nav id="nav">
         <ul>
             <li><a href="../" lang="en">Home</a></li>
