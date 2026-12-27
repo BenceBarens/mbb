@@ -24,7 +24,6 @@ main{
 main > div{
     flex-grow: 1;
     padding-bottom: 10rem;
-    /* min-width: 25rem; */
 }
 
 main picture{
@@ -32,6 +31,7 @@ main picture{
     align-self: flex-end;
     position: sticky;
     bottom: 0;
+    margin-left: auto;
 }
 
 main picture img{
@@ -98,4 +98,22 @@ main > div div p{
 main > div > p:first-of-type,
 main > div > p:last-of-type{
     font-size: 1.2rem;
+}
+
+@media (width < calc(27rem + 48dvh)) {
+    main {
+        flex-direction: column-reverse;
+        align-items: stretch;
+    }
+
+    main picture {
+        position: fixed;
+        right: 0;
+        transform: translateX(25%);
+    }
+
+    h1{
+        margin-top: 0;
+        font-size: 5rem;
+    }
 }
