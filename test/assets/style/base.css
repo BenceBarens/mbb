@@ -279,13 +279,15 @@ input:focus, textarea:focus{
 
     @keyframes push-out-up {
         to {
-            transform: translateY(-100vh);
+            transform: translateY(-150vh) scale(0.95);
+            opacity: 0;
         }
     }
 
     @keyframes push-in-from-bottom {
         from {
-            transform: translateY(100vh);
+            transform: translateY(150vh) scale(0.95);
+            opacity: 0;
         }
     }
 }
