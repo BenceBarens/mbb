@@ -130,6 +130,7 @@ footer{
 
 footer p{
     margin: 0;
+    line-height: 1.2;
 }
 
 footer > p{
