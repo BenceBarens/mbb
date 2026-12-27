@@ -124,7 +124,7 @@ button{
     padding: 0;
 }
 
-.button{
+.button, .button:visited{
     background-color: var(--color-tertiary);
     color: var(--color-on-tertiary);
     padding: 0.5em 1em;
@@ -140,6 +140,12 @@ button{
     color: var(--color-on-tertiary);
     text-decoration: underline 0.2rem;
     padding: 0.5em 1.2em;
+}
+
+.button:active{
+    color: var(--color-on-tertiary);
+    text-decoration: underline 0.2rem;
+    padding: 0.5em 0.8em;
 }
 
 input, textarea{
