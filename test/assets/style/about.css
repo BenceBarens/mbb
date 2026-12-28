@@ -15,14 +15,15 @@ header{
 main{
     grid-row: 2;
     grid-column: 1;
-    padding-bottom: 0;
+    padding: 0;
     display: flex;
     align-items: flex-start;
-    gap: 2rem;
+    gap: 1rem;
 }
 
 main > div{
     flex-grow: 1;
+    padding: 0 clamp(1em, 5%, 2em);
     padding-bottom: 10rem;
 }
 
@@ -32,6 +33,7 @@ main picture{
     position: sticky;
     bottom: 0;
     margin-left: auto;
+    z-index: -1;
 }
 
 main picture img{
@@ -85,12 +87,12 @@ h1:hover span::after{
     transform: rotate(65deg);
 }
 
-main > div div{
+main .section1{
     margin-left: 2rem;
     margin-bottom: 2rem;
 }
 
-main > div div p{
+main .section1 p{
     line-height: 1.2;
     margin: 0.5rem 0;
 }
@@ -100,20 +102,43 @@ main > div > p:last-of-type{
     font-size: 1.2rem;
 }
 
+
+/* Mobile ---- */
+
 @media (width < calc(27rem + 48dvh)) {
     main {
         flex-direction: column-reverse;
         align-items: stretch;
+        position: relative;
+    }
+
+    main .section1{
+        position: absolute;
+        max-width: 50%;
+        margin-left: 0;
     }
 
     main picture {
-        position: fixed;
+        position: absolute;
+        bottom: auto;
+        top: 10vh;
         right: 0;
+        height: 50vh;
+        overflow: clip;
+    }
+
+    main picture img{
+        height: 70vh;
         transform: translateX(25%);
     }
 
     h1{
         margin-top: 0;
         font-size: 5rem;
+    }
+
+    main .section2{
+        margin-top: 60vh;
+        max-width: 30rem;
     }
 }
