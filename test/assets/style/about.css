@@ -109,7 +109,7 @@ main .section2 p:last-of-type{
 }
 
 main section{
-    font-family: cursive;
+    font-family: var(--font-cursive);
     background-color: var(--color-primary);
     border: 0.1rem solid var(--color-secondary);
     box-shadow: 0.25em 0.25em 0 var(--color-secondary);
