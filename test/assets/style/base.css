@@ -28,6 +28,7 @@
 
     --font-sans-serif: "Inter", Helvetica, Arial, sans-serif;
     --font-serif: moret, serif;
+    --font-cursive: cursive;
 }
 
 @media (prefers-color-scheme: dark) {

@@ -103,13 +103,13 @@ main .section1 p{
     margin: 0.5rem 0;
 }
 
-main > div > p:first-of-type,
-main > div > p:last-of-type{
+main .section2 p:first-of-type,
+main .section2 p:last-of-type{
     font-size: 1.2rem;
 }
 
 main section{
-    font-family: cursive;
+    font-family: var(--font-cursive);
     background-color: var(--color-primary);
     border: 0.1rem solid var(--color-secondary);
     box-shadow: 0.25em 0.25em 0 var(--color-secondary);
@@ -157,17 +157,30 @@ main section ul{
     }
 
     main picture {
-        position: absolute;
+        position: fixed;
         bottom: auto;
-        top: 10vh;
+        top:20vh;
         right: 0;
+        width: 48vh;
         height: 50vh;
         overflow: clip;
+        animation: foto-scroll-fade linear both;
+        animation-timeline: scroll(root);
+        animation-range: 0 50vh;
+    }
+
+    @keyframes foto-scroll-fade {
+        to {
+            height: 0;
+        }
     }
 
     main picture img{
         height: 70vh;
-        transform: translateX(25%);
+        transform: translateX(clamp(0%, calc((45rem - 100vw) / 55rem * 55%), 30%));
+        position: absolute;
+        top: 0;
+        width: 100%;
     }
 
     h1{
@@ -176,7 +189,6 @@ main section ul{
     }
 
     main .section2{
-        margin-top: 60vh;
-        max-width: 30rem;
+        margin-top: calc(60vh + 1rem);
     }
 }
