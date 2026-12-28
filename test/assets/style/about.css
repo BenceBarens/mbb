@@ -15,14 +15,15 @@ header{
 main{
     grid-row: 2;
     grid-column: 1;
-    padding-bottom: 0;
+    padding: 0;
     display: flex;
     align-items: flex-start;
-    gap: 2rem;
+    gap: 1rem;
 }
 
 main > div{
     flex-grow: 1;
+    padding: 0 clamp(1em, 5%, 2em);
     padding-bottom: 10rem;
 }
 
@@ -32,6 +33,7 @@ main picture{
     position: sticky;
     bottom: 0;
     margin-left: auto;
+    z-index: -1;
 }
 
 main picture img{
@@ -75,22 +77,28 @@ h1 span::after{
     width: 0.3em;
     margin: 0.15em 0.1em 0;
     height: 100%;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1380 829'%3E%3Cg transform='translate(1563 -1710)'%3E%3Cpath d='M-626.385 2535.35C-633.238 2295.07-471.988 1994.87-183.484 1710.86-570.039 1832.6-911.074 1833.86-1119.41 1714.31-1112.55 1954.62-1273.81 2254.83-1562.32 2538.84-1176.04 2417.65-835.264 2416.38-626.385 2535.35Z' fill='%23F7F4ED' fill-rule='evenodd'/%3E%3C/g%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1380 829'%3E%3Cg transform='translate(1563 -1710)'%3E%3Cpath d='M-626.385 2535.35C-633.238 2295.07-471.988 1994.87-183.484 1710.86-570.039 1832.6-911.074 1833.86-1119.41 1714.31-1112.55 1954.62-1273.81 2254.83-1562.32 2538.84-1176.04 2417.65-835.264 2416.38-626.385 2535.35Z' fill='%2320343E' fill-rule='evenodd'/%3E%3C/g%3E%3C/svg%3E");
     background-size: contain;
     background-repeat: no-repeat;
     background-position: center;
+}
+
+@media (prefers-color-scheme: dark) {
+    h1 span::after{
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1380 829'%3E%3Cg transform='translate(1563 -1710)'%3E%3Cpath d='M-626.385 2535.35C-633.238 2295.07-471.988 1994.87-183.484 1710.86-570.039 1832.6-911.074 1833.86-1119.41 1714.31-1112.55 1954.62-1273.81 2254.83-1562.32 2538.84-1176.04 2417.65-835.264 2416.38-626.385 2535.35Z' fill='%23F7F4ED' fill-rule='evenodd'/%3E%3C/g%3E%3C/svg%3E");
+    }
 }
 
 h1:hover span::after{
     transform: rotate(65deg);
 }
 
-main > div div{
+main .section1{
     margin-left: 2rem;
     margin-bottom: 2rem;
 }
 
-main > div div p{
+main .section1 p{
     line-height: 1.2;
     margin: 0.5rem 0;
 }
@@ -100,20 +108,75 @@ main > div > p:last-of-type{
     font-size: 1.2rem;
 }
 
+main section{
+    font-family: cursive;
+    background-color: var(--color-primary);
+    border: 0.1rem solid var(--color-secondary);
+    box-shadow: 0.25em 0.25em 0 var(--color-secondary);
+    border-radius: 0.25rem;
+    width: 15rem;
+    height: 10rem;
+    padding: 1rem;
+    margin: 1rem auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+}
+
+main section:nth-child(even){
+    transform: rotate(-2deg);
+}
+
+main section:nth-child(odd){
+    transform: rotate(2deg);
+}
+
+main section h2{
+    font: inherit;
+    margin: 0;
+}
+
+main section ul{
+    margin: 0;
+}
+
+/* Mobile ---- */
+
 @media (width < calc(27rem + 48dvh)) {
     main {
         flex-direction: column-reverse;
         align-items: stretch;
+        position: relative;
+    }
+
+    main .section1{
+        position: absolute;
+        max-width: 50%;
+        margin-left: 0;
     }
 
     main picture {
-        position: fixed;
+        position: absolute;
+        bottom: auto;
+        top: 10vh;
         right: 0;
+        height: 50vh;
+        overflow: clip;
+    }
+
+    main picture img{
+        height: 70vh;
         transform: translateX(25%);
     }
 
     h1{
         margin-top: 0;
         font-size: 5rem;
+    }
+
+    main .section2{
+        margin-top: 60vh;
+        max-width: 30rem;
     }
 }
