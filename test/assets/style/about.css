@@ -103,8 +103,8 @@ main .section1 p{
     margin: 0.5rem 0;
 }
 
-main > div > p:first-of-type,
-main > div > p:last-of-type{
+main .section2 p:first-of-type,
+main .section2 p:last-of-type{
     font-size: 1.2rem;
 }
 
