@@ -7,7 +7,7 @@
 :root {
     --color-primary: rgb(247 244 237);
     --color-secondary: rgb(32 52 62);
-    --color-tertiary: rgb(108 131 123);
+    --color-tertiary: rgb(109, 147, 133);
 
     --color-on-primary: rgb(32 52 62);
     --color-on-secondary: rgb(247 244 237);
@@ -36,7 +36,7 @@
     :root{
         --color-primary: rgb(32 52 62);
         --color-secondary: rgb(247 244 237);
-        --color-tertiary: rgb(108 131 123);
+        --color-tertiary: rgb(109, 147, 133);
 
         --color-on-primary: rgb(247 244 237);
         --color-on-secondary: rgb(32 52 62);
@@ -236,7 +236,7 @@ input:focus, textarea:focus{
 }
 
 @media(prefers-reduced-motion: no-preference){
-    *{
+    *, *::before, *::after{
         transition: color 200ms, padding 200ms, background-color 200ms, border-color 200ms, text-decoration 200ms, opacity 200ms, position 200ms, transform 200ms, box-shadow 200ms;
     }
 
@@ -302,4 +302,19 @@ input:focus, textarea:focus{
             opacity: 0;
         }
     }
+}
+
+.blob {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    width: 20rem;
+    height: 20rem;
+    border-radius: 50%;
+    background: rgb(106, 188, 158);
+    opacity: 0.4;
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+    z-index: -10;
+    filter: blur(10rem);
 }
