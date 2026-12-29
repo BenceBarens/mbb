@@ -2,6 +2,7 @@
 
 @import url("https://use.typekit.net/zli8vwf.css");
 @font-face{font-family: "Inter"; src: url(../fonts/inter.ttf) format("truetype"); font-weight: 100 900; font-style: normal; font-display: swap;}
+@font-face{font-family: "Bence Sans"; src: url(../fonts/BenceSans.woff2) format("woff2"); font-style: normal; font-display: swap;}
 
 :root {
     --color-primary: rgb(247 244 237);
@@ -28,7 +29,7 @@
 
     --font-sans-serif: "Inter", Helvetica, Arial, sans-serif;
     --font-serif: moret, serif;
-    --font-cursive: cursive;
+    --font-cursive: "Bence Sans", cursive;
 }
 
 @media (prefers-color-scheme: dark) {
