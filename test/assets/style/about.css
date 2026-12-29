@@ -94,13 +94,13 @@ h1:hover span::after{
 }
 
 main .section1{
-    margin-left: 2rem;
     margin-bottom: 2rem;
 }
 
 main .section1 p{
     line-height: 1.2;
     margin: 0.5rem 0;
+    margin-left: 2rem;
 }
 
 main .section2 p:first-of-type,
@@ -108,28 +108,39 @@ main .section2 p:last-of-type{
     font-size: 1.2rem;
 }
 
+main .section2 > div {
+    padding: 2em 0;
+    container-type: inline-size;
+    display: flex;
+    flex-direction: column;
+    gap: clamp(0.75rem, 2cqi, 1.5rem);
+}
+
+main .section2 > div section:nth-child(1) {
+    margin-inline: auto;
+    transform: rotate(2deg);
+}
+
+main .section2 > div section:nth-child(2) {
+    margin-inline-start: auto;
+    margin-top: min(0px, calc(-2rem + (40rem - 100cqi) * 0.01));
+    transform: rotate(-1deg);
+}
+
+main .section2 > div section:nth-child(3) {
+    margin-top: min(0px, calc(-4rem + (44rem - 100cqi) * 0.15));
+    transform: rotate(-4deg);
+}
+
 main section{
     font-family: var(--font-cursive);
+    font-size: 1.2em;
     background-color: var(--color-primary);
     border: 0.1rem solid var(--color-secondary);
     box-shadow: 0.25em 0.25em 0 var(--color-secondary);
     border-radius: 0.25rem;
     width: 15rem;
-    height: 10rem;
     padding: 1rem;
-    margin: 1rem auto;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-direction: column;
-}
-
-main section:nth-child(even){
-    transform: rotate(-2deg);
-}
-
-main section:nth-child(odd){
-    transform: rotate(2deg);
 }
 
 main section h2{
@@ -139,6 +150,8 @@ main section h2{
 
 main section ul{
     margin: 0;
+    padding-left: 0.8em;
+    list-style-type: "- ";
 }
 
 /* Mobile ---- */
@@ -152,8 +165,17 @@ main section ul{
 
     main .section1{
         position: absolute;
-        max-width: 50%;
+        height: calc(65vh - 1em);
+    }
+
+    main .section1 p{
         margin-left: 0;
+    }
+
+    main .section1 > div{
+        position: sticky;
+        max-width: 50%;
+        top: 0;
     }
 
     main picture {
@@ -162,11 +184,11 @@ main section ul{
         top:20vh;
         right: 0;
         width: 48vh;
-        height: 50vh;
+        height: 55vh;
         overflow: clip;
         animation: foto-scroll-fade linear both;
         animation-timeline: scroll(root);
-        animation-range: 0 50vh;
+        animation-range: 0 55vh;
     }
 
     @keyframes foto-scroll-fade {
@@ -177,7 +199,7 @@ main section ul{
 
     main picture img{
         height: 70vh;
-        transform: translateX(clamp(0%, calc((45rem - 100vw) / 55rem * 55%), 30%));
+        transform: translateX(clamp(0%, calc((60rem - 100vw) / 70rem * 70%), 30%));
         position: absolute;
         top: 0;
         width: 100%;
@@ -189,6 +211,6 @@ main section ul{
     }
 
     main .section2{
-        margin-top: calc(60vh + 1rem);
+        margin-top: calc(65vh + 1em);
     }
 }
