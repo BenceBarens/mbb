@@ -236,7 +236,7 @@ input:focus, textarea:focus{
 }
 
 @media(prefers-reduced-motion: no-preference){
-    *{
+    *, *::before, *::after{
         transition: color 200ms, padding 200ms, background-color 200ms, border-color 200ms, text-decoration 200ms, opacity 200ms, position 200ms, transform 200ms, box-shadow 200ms;
     }
 
